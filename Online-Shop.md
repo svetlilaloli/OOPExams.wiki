@@ -219,7 +219,7 @@ Below, you can see the format in which each command will be given in the input:
 ### Output
 Print the output, from each command, when issued. If an exception is thrown, during any of the commands' execution, print the exception message.
 ### Examples
-<table><thead>Input</thead><tbody><tr><td>
+<table><tr><th>Input</th></tr><tbody><tr><td>
 AddComputer Laptop 4 Asus ROG 700
 AddComponent 4 3 CentralProcessingUnit Intel Xeon 1600 82 9
 AddComponent 4 6 Motherboard Asus ROG 1250 70 8
@@ -232,7 +232,7 @@ GetComputerData 4
 RemovePeripheral Headset 4
 BuyComputer 4
 Close</td></tr></tbody>
-<thead>Output</thead><tbody><tr><td>
+<tr><th>Output</th></tr><tbody><tr><td>
 Computer with id 4 added successfully.
 Component CentralProcessingUnit with id 3 added successfully in computer with id 4.
 Component Motherboard with id 6 added successfully in computer with id 4.
@@ -261,7 +261,7 @@ Overall Performance: 105.51. Price: 7950.00 - Laptop: Asus ROG (Id: 4)
   Overall Performance: 102.00. Price: 800.00 - SolidStateDrive: Samsung Evo (Id: 13) Generation: 7
   Overall Performance: 111.55. Price: 2000.00 - VideoCard: Nvidia GeForce (Id: 17) Generation: 9
  Peripherals (0); Average Overall Performance (0.00):</td></tr></tbody>
-<thead>Input</thead><tbody><tr><td>
+<tr><th>Input</th></tr><tbody><tr><td>
 AddComputer Laptop 4 Asus ROG 700
 AddComputer Tablet 5 Asus ROG 700
 AddComputer Laptop 0 Asus ROG 700
@@ -284,7 +284,7 @@ GetComputerData 4
 BuyComputer 4
 BuyComputer 4
 Close</td></tr></tbody>
-<thead>Output<thead><tbody><tr><td>
+<tr><th>Output</th></tr><tbody><tr><td>
 Computer with id 4 added successfully.
 Computer type is invalid.
 Id can not be less or equal than 0.
@@ -312,7 +312,7 @@ Overall Performance: 112.50. Price: 2300.00 - Laptop: Asus ROG (Id: 4)
   Overall Performance: 102.50. Price: 1600.00 - CentralProcessingUnit: Intel Xeon (Id: 3) Generation: 10
  Peripherals (0); Average Overall Performance (0.00):
 Computer with this id does not exist.</td></tr></tbody>
-<thead>Input</thead><tbody><tr><td>
+<tr><th>Input</th></tr><tbody><tr><td>
 AddComputer DesktopComputer 1 Asus Huracan 500
 AddComponent 1 1 CentralProcessingUnit Ryzen 3950 1700 80 10
 AddComponent 1 4 Motherboard MSI MEG 1700 80 7
@@ -333,7 +333,7 @@ GetComputerData 2
 BuyBestComputer 6000
 GetComputerData 4
 Close</td></tr></tbody>
-<thead>Output</thead><tbody><tr><td>
+<tr><th>Output</th></tr><tbody><tr><td>
 Computer with id 1 added successfully.
 Component CentralProcessingUnit with id 1 added successfully in computer with id 1.
 Component Motherboard with id 4 added successfully in computer with id 1.
