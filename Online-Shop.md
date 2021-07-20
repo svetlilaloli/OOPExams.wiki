@@ -10,7 +10,7 @@ The **Product** is a base class for **components**, **peripherals**, and **compu
 - Manufacturer – string (cannot be null or whitespace. In that case, throw ArgumentException with a message "_Manufacturer can not be empty._")
 - Model – string (cannot be null or whitespace. In that case, throw ArgumentException with a message "_Model can not be empty._")
 - Price – decimal (cannot be less than or equal to 0. In that case, throw ArgumentException with a message "_Price can not be less or equal than 0._")
-- OverallPerformance – double (cannot be less than or equal to 0. In that case, throw ArgumentException with a message "O_verall Performance can not be less or equal than 0._")
+- OverallPerformance – double (cannot be less than or equal to 0. In that case, throw ArgumentException with a message "_Overall Performance can not be less or equal than 0._")
 #### Constructor
 A product should take the following values upon initialization:
 ```c#
