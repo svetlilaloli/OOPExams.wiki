@@ -259,120 +259,120 @@ Overall Performance: 105.51. Price: 7950.00 - Laptop: Asus ROG (Id: 4)<br>
   Overall Performance: 73.50. Price: 700.00 - PowerSupply: Fortron FSP (Id: 7) Generation: 2<br>
   Overall Performance: 96.00. Price: 900.00 - RandomAccessMemory: Kingston HyperX (Id: 10) Generation: 4<br>
   Overall Performance: 102.00. Price: 800.00 - SolidStateDrive: Samsung Evo (Id: 13) Generation: 7<br>
-  Overall Performance: 111.55. Price: 2000.00 - VideoCard: Nvidia GeForce (Id: 17) Generation: 9
+  Overall Performance: 111.55. Price: 2000.00 - VideoCard: Nvidia GeForce (Id: 17) Generation: 9<br>
  Peripherals (0); Average Overall Performance (0.00):</td></tr></tbody>
 <tr><th>Input</th></tr><tbody><tr><td>
-AddComputer Laptop 4 Asus ROG 700
-AddComputer Tablet 5 Asus ROG 700
-AddComputer Laptop 0 Asus ROG 700
-AddComputer Laptop 4 Asus ROG 700
-AddComputer Laptop 7 Asus ROG 0
-AddComponent 4 3 CentralProcessingUnit Intel Xeon 1600 82 10
-AddComponent 55 33 CentralProcessingUnit Intel Xeon 1600 82 10
-AddComponent 4 3 CentralProcessingUnit Intel Xeon 1600 82 10
-AddComponent 4 30 InvalidComponent Intel Xeon 1600 82 10
-AddComponent 4 0 CentralProcessingUnit Intel Xeon 0 82 10
-AddComponent 4 -1 CentralProcessingUnit Intel Xeon 0 82 10
-AddComponent 4 30 CentralProcessingUnit Intel Xeon 0 82 10
-AddComponent 4 30 CentralProcessingUnit Intel Xeon 1600 0 10
-AddComponent 4 13 SolidStateDrive Samsung Evo 800 85 8
-RemoveComponent Motherboard 4
-RemoveComponent SolidStateDrive 1
-RemoveComponent SolidStateDrive 4
-GetComputerData 100
-GetComputerData 4
-BuyComputer 4
-BuyComputer 4
+AddComputer Laptop 4 Asus ROG 700<br>
+AddComputer Tablet 5 Asus ROG 700<br>
+AddComputer Laptop 0 Asus ROG 700<br>
+AddComputer Laptop 4 Asus ROG 700<br>
+AddComputer Laptop 7 Asus ROG 0<br>
+AddComponent 4 3 CentralProcessingUnit Intel Xeon 1600 82 10<br>
+AddComponent 55 33 CentralProcessingUnit Intel Xeon 1600 82 10<br>
+AddComponent 4 3 CentralProcessingUnit Intel Xeon 1600 82 10<br>
+AddComponent 4 30 InvalidComponent Intel Xeon 1600 82 10<br>
+AddComponent 4 0 CentralProcessingUnit Intel Xeon 0 82 10<br>
+AddComponent 4 -1 CentralProcessingUnit Intel Xeon 0 82 10<br>
+AddComponent 4 30 CentralProcessingUnit Intel Xeon 0 82 10<br>
+AddComponent 4 30 CentralProcessingUnit Intel Xeon 1600 0 10<br>
+AddComponent 4 13 SolidStateDrive Samsung Evo 800 85 8<br>
+RemoveComponent Motherboard 4<br>
+RemoveComponent SolidStateDrive 1<br>
+RemoveComponent SolidStateDrive 4<br>
+GetComputerData 100<br>
+GetComputerData 4<br>
+BuyComputer 4<br>
+BuyComputer 4<br>
 Close</td></tr></tbody>
 <tr><th>Output</th></tr><tbody><tr><td>
-Computer with id 4 added successfully.
-Computer type is invalid.
-Id can not be less or equal than 0.
-Computer with this id already exists.
-Price can not be less or equal than 0.
-Component CentralProcessingUnit with id 3 added successfully in computer with id 4.
-Computer with this id does not exist.
-Component with this id already exists.
-Component type is invalid.
-Id can not be less or equal than 0.
-Id can not be less or equal than 0.
-Price can not be less or equal than 0.
-Overall Performance can not be less or equal than 0.
-Component SolidStateDrive with id 13 added successfully in computer with id 4.
-Component Motherboard does not exist in Laptop with Id 4.
-Computer with this id does not exist.
-Successfully removed SolidStateDrive with id 13.
-Computer with this id does not exist.
-Overall Performance: 112.50. Price: 2300.00 - Laptop: Asus ROG (Id: 4)
- Components (1):
-  Overall Performance: 102.50. Price: 1600.00 - CentralProcessingUnit: Intel Xeon (Id: 3) Generation: 10
- Peripherals (0); Average Overall Performance (0.00):
-Overall Performance: 112.50. Price: 2300.00 - Laptop: Asus ROG (Id: 4)
- Components (1):
-  Overall Performance: 102.50. Price: 1600.00 - CentralProcessingUnit: Intel Xeon (Id: 3) Generation: 10
- Peripherals (0); Average Overall Performance (0.00):
+Computer with id 4 added successfully.<br>
+Computer type is invalid.<br>
+Id can not be less or equal than 0.<br>
+Computer with this id already exists.<br>
+Price can not be less or equal than 0.<br>
+Component CentralProcessingUnit with id 3 added successfully in computer with id 4.<br>
+Computer with this id does not exist.<br>
+Component with this id already exists.<br>
+Component type is invalid.<br>
+Id can not be less or equal than 0.<br>
+Id can not be less or equal than 0.<br>
+Price can not be less or equal than 0.<br>
+Overall Performance can not be less or equal than 0.<br>
+Component SolidStateDrive with id 13 added successfully in computer with id 4.<br>
+Component Motherboard does not exist in Laptop with Id 4.<br>
+Computer with this id does not exist.<br>
+Successfully removed SolidStateDrive with id 13.<br>
+Computer with this id does not exist.<br>
+Overall Performance: 112.50. Price: 2300.00 - Laptop: Asus ROG (Id: 4)<br>
+ Components (1):<br>
+  Overall Performance: 102.50. Price: 1600.00 - CentralProcessingUnit: Intel Xeon (Id: 3) Generation: 10<br>
+ Peripherals (0); Average Overall Performance (0.00):<br>
+Overall Performance: 112.50. Price: 2300.00 - Laptop: Asus ROG (Id: 4)<br>
+ Components (1):<br>
+  Overall Performance: 102.50. Price: 1600.00 - CentralProcessingUnit: Intel Xeon (Id: 3) Generation: 10<br>
+ Peripherals (0); Average Overall Performance (0.00):<br>
 Computer with this id does not exist.</td></tr></tbody>
 <tr><th>Input</th></tr><tbody><tr><td>
-AddComputer DesktopComputer 1 Asus Huracan 500
-AddComponent 1 1 CentralProcessingUnit Ryzen 3950 1700 80 10
-AddComponent 1 4 Motherboard MSI MEG 1700 80 7
-AddComponent 1 16 VideoCard Nvidia Quadro 4000 90 6
-AddPeripheral 1 2 Monitor Dell S27 800 60 HDMI
-AddComputer Laptop 4 Asus ROG 700
-AddComponent 4 3 CentralProcessingUnit Intel Xeon 1600 82 11
-AddComponent 4 6 Motherboard Asus ROG 1250 70 7
-AddComponent 4 17 VideoCard Nvidia GeForce 2000 97 8
-AddPeripheral 4 3 Headset Razer Thresher 300 70 Bluetooth
-AddComputer DesktopComputer 2 Acer GX 490
-AddComponent 2 9 PowerSupply Corsair Hydro 200 40 8
-AddComponent 2 14 SolidStateDrive Samsung Evo 800 85 8
-AddPeripheral 2 5 Monitor Dell S27 800 60 HDMI
-GetComputerData 1
-GetComputerData 4
-GetComputerData 2
-BuyBestComputer 6000
-GetComputerData 4
+AddComputer DesktopComputer 1 Asus Huracan 500<br>
+AddComponent 1 1 CentralProcessingUnit Ryzen 3950 1700 80 10<br>
+AddComponent 1 4 Motherboard MSI MEG 1700 80 7<br>
+AddComponent 1 16 VideoCard Nvidia Quadro 4000 90 6<br>
+AddPeripheral 1 2 Monitor Dell S27 800 60 HDMI<br>
+AddComputer Laptop 4 Asus ROG 700<br>
+AddComponent 4 3 CentralProcessingUnit Intel Xeon 1600 82 11<br>
+AddComponent 4 6 Motherboard Asus ROG 1250 70 7<br>
+AddComponent 4 17 VideoCard Nvidia GeForce 2000 97 8<br>
+AddPeripheral 4 3 Headset Razer Thresher 300 70 Bluetooth<br>
+AddComputer DesktopComputer 2 Acer GX 490<br>
+AddComponent 2 9 PowerSupply Corsair Hydro 200 40 8<br>
+AddComponent 2 14 SolidStateDrive Samsung Evo 800 85 8<br>
+AddPeripheral 2 5 Monitor Dell S27 800 60 HDMI<br>
+GetComputerData 1<br>
+GetComputerData 4<br>
+GetComputerData 2<br>
+BuyBestComputer 6000<br>
+GetComputerData 4<br>
 Close</td></tr></tbody>
 <tr><th>Output</th></tr><tbody><tr><td>
-Computer with id 1 added successfully.
-Component CentralProcessingUnit with id 1 added successfully in computer with id 1.
-Component Motherboard with id 4 added successfully in computer with id 1.
-Component VideoCard with id 16 added successfully in computer with id 1.
-Peripheral Monitor with id 2 added successfully in computer with id 1.
-Computer with id 4 added successfully.
-Component CentralProcessingUnit with id 3 added successfully in computer with id 4.
-Component Motherboard with id 6 added successfully in computer with id 4.
-Component VideoCard with id 17 added successfully in computer with id 4.
-Peripheral Headset with id 3 added successfully in computer with id 4.
-Computer with id 2 added successfully.
-Component PowerSupply with id 9 added successfully in computer with id 2.
-Component SolidStateDrive with id 14 added successfully in computer with id 2.
-Peripheral Monitor with id 5 added successfully in computer with id 2.
-Overall Performance: 116.17. Price: 8700.00 - DesktopComputer: Asus Huracan (Id: 1)
- Components (3):
-  Overall Performance: 100.00. Price: 1700.00 - CentralProcessingUnit: Ryzen 3950 (Id: 1) Generation: 10
-  Overall Performance: 100.00. Price: 1700.00 - Motherboard: MSI MEG (Id: 4) Generation: 7
-  Overall Performance: 103.50. Price: 4000.00 - VideoCard: Nvidia Quadro (Id: 16) Generation: 6
- Peripherals (1); Average Overall Performance (60.00):
-  Overall Performance: 60.00. Price: 800.00 - Monitor: Dell S27 (Id: 2) Connection Type: HDMI
-Overall Performance: 110.52. Price: 5850.00 - Laptop: Asus ROG (Id: 4)
- Components (3):
-  Overall Performance: 102.50. Price: 1600.00 - CentralProcessingUnit: Intel Xeon (Id: 3) Generation: 11
-  Overall Performance: 87.50. Price: 1250.00 - Motherboard: Asus ROG (Id: 6) Generation: 7
-  Overall Performance: 111.55. Price: 2000.00 - VideoCard: Nvidia GeForce (Id: 17) Generation: 8
- Peripherals (1); Average Overall Performance (70.00):
-  Overall Performance: 70.00. Price: 300.00 - Headset: Razer Thresher (Id: 3) Connection Type: Bluetooth
-Overall Performance: 87.00. Price: 2290.00 - DesktopComputer: Acer GX (Id: 2)
- Components (2):
-  Overall Performance: 42.00. Price: 200.00 - PowerSupply: Corsair Hydro (Id: 9) Generation: 8
-  Overall Performance: 102.00. Price: 800.00 - SolidStateDrive: Samsung Evo (Id: 14) Generation: 8
- Peripherals (1); Average Overall Performance (60.00):
-  Overall Performance: 60.00. Price: 800.00 - Monitor: Dell S27 (Id: 5) Connection Type: HDMI
-Overall Performance: 110.52. Price: 5850.00 - Laptop: Asus ROG (Id: 4)
- Components (3):
-  Overall Performance: 102.50. Price: 1600.00 - CentralProcessingUnit: Intel Xeon (Id: 3) Generation: 11
-  Overall Performance: 87.50. Price: 1250.00 - Motherboard: Asus ROG (Id: 6) Generation: 7
-  Overall Performance: 111.55. Price: 2000.00 - VideoCard: Nvidia GeForce (Id: 17) Generation: 8
- Peripherals (1); Average Overall Performance (70.00):
-  Overall Performance: 70.00. Price: 300.00 - Headset: Razer Thresher (Id: 3) Connection Type: Bluetooth
+Computer with id 1 added successfully.<br>
+Component CentralProcessingUnit with id 1 added successfully in computer with id 1.<br>
+Component Motherboard with id 4 added successfully in computer with id 1.<br>
+Component VideoCard with id 16 added successfully in computer with id 1.<br>
+Peripheral Monitor with id 2 added successfully in computer with id 1.<br>
+Computer with id 4 added successfully.<br>
+Component CentralProcessingUnit with id 3 added successfully in computer with id 4.<br>
+Component Motherboard with id 6 added successfully in computer with id 4.<br>
+Component VideoCard with id 17 added successfully in computer with id 4.<br>
+Peripheral Headset with id 3 added successfully in computer with id 4.<br>
+Computer with id 2 added successfully.<br>
+Component PowerSupply with id 9 added successfully in computer with id 2.<br>
+Component SolidStateDrive with id 14 added successfully in computer with id 2.<br>
+Peripheral Monitor with id 5 added successfully in computer with id 2.<br>
+Overall Performance: 116.17. Price: 8700.00 - DesktopComputer: Asus Huracan (Id: 1)<br>
+ Components (3):<br>
+  Overall Performance: 100.00. Price: 1700.00 - CentralProcessingUnit: Ryzen 3950 (Id: 1) Generation: 10<br>
+  Overall Performance: 100.00. Price: 1700.00 - Motherboard: MSI MEG (Id: 4) Generation: 7<br>
+  Overall Performance: 103.50. Price: 4000.00 - VideoCard: Nvidia Quadro (Id: 16) Generation: 6<br>
+ Peripherals (1); Average Overall Performance (60.00):<br>
+  Overall Performance: 60.00. Price: 800.00 - Monitor: Dell S27 (Id: 2) Connection Type: HDMI<br>
+Overall Performance: 110.52. Price: 5850.00 - Laptop: Asus ROG (Id: 4)<br>
+ Components (3):<br>
+  Overall Performance: 102.50. Price: 1600.00 - CentralProcessingUnit: Intel Xeon (Id: 3) Generation: 11<br>
+  Overall Performance: 87.50. Price: 1250.00 - Motherboard: Asus ROG (Id: 6) Generation: 7<br>
+  Overall Performance: 111.55. Price: 2000.00 - VideoCard: Nvidia GeForce (Id: 17) Generation: 8<br>
+ Peripherals (1); Average Overall Performance (70.00):<br>
+  Overall Performance: 70.00. Price: 300.00 - Headset: Razer Thresher (Id: 3) Connection Type: Bluetooth<br>
+Overall Performance: 87.00. Price: 2290.00 - DesktopComputer: Acer GX (Id: 2)<br>
+ Components (2):<br>
+  Overall Performance: 42.00. Price: 200.00 - PowerSupply: Corsair Hydro (Id: 9) Generation: 8<br>
+  Overall Performance: 102.00. Price: 800.00 - SolidStateDrive: Samsung Evo (Id: 14) Generation: 8<br>
+ Peripherals (1); Average Overall Performance (60.00):<br>
+  Overall Performance: 60.00. Price: 800.00 - Monitor: Dell S27 (Id: 5) Connection Type: HDMI<br>
+Overall Performance: 110.52. Price: 5850.00 - Laptop: Asus ROG (Id: 4)<br>
+ Components (3):<br>
+  Overall Performance: 102.50. Price: 1600.00 - CentralProcessingUnit: Intel Xeon (Id: 3) Generation: 11<br>
+  Overall Performance: 87.50. Price: 1250.00 - Motherboard: Asus ROG (Id: 6) Generation: 7<br>
+  Overall Performance: 111.55. Price: 2000.00 - VideoCard: Nvidia GeForce (Id: 17) Generation: 8<br>
+ Peripherals (1); Average Overall Performance (70.00):<br>
+  Overall Performance: 70.00. Price: 300.00 - Headset: Razer Thresher (Id: 3) Connection Type: Bluetooth<br>
 Computer with this id does not exist.</td></tr></tbody></table>
