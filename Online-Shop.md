@@ -220,45 +220,45 @@ Below, you can see the format in which each command will be given in the input:
 Print the output, from each command, when issued. If an exception is thrown, during any of the commands' execution, print the exception message.
 ### Examples
 <table><tr><th>Input</th></tr><tbody><tr><td>
-AddComputer Laptop 4 Asus ROG 700
-AddComponent 4 3 CentralProcessingUnit Intel Xeon 1600 82 9
-AddComponent 4 6 Motherboard Asus ROG 1250 70 8
-AddComponent 4 7 PowerSupply Fortron FSP 700 70 2
-AddComponent 4 10 RandomAccessMemory Kingston HyperX 900 80 4
-AddComponent 4 13 SolidStateDrive Samsung Evo 800 85 7
-AddComponent 4 17 VideoCard Nvidia GeForce 2000 97 9
-AddPeripheral 4 3 Headset Razer Thresher 300 70 AUX
-GetComputerData 4
-RemovePeripheral Headset 4
+AddComputer Laptop 4 Asus ROG 700<br>
+AddComponent 4 3 CentralProcessingUnit Intel Xeon 1600 82 9<br>
+AddComponent 4 6 Motherboard Asus ROG 1250 70 8<br>
+AddComponent 4 7 PowerSupply Fortron FSP 700 70 2<br>
+AddComponent 4 10 RandomAccessMemory Kingston HyperX 900 80 4<br>
+AddComponent 4 13 SolidStateDrive Samsung Evo 800 85 7<br>
+AddComponent 4 17 VideoCard Nvidia GeForce 2000 97 9<br>
+AddPeripheral 4 3 Headset Razer Thresher 300 70 AUX<br>
+GetComputerData 4<br>
+RemovePeripheral Headset 4<br>
 BuyComputer 4
 Close</td></tr></tbody>
 <tr><th>Output</th></tr><tbody><tr><td>
-Computer with id 4 added successfully.
-Component CentralProcessingUnit with id 3 added successfully in computer with id 4.
-Component Motherboard with id 6 added successfully in computer with id 4.
-Component PowerSupply with id 7 added successfully in computer with id 4.
-Component RandomAccessMemory with id 10 added successfully in computer with id 4.
-Component SolidStateDrive with id 13 added successfully in computer with id 4.
-Component VideoCard with id 17 added successfully in computer with id 4.
-Peripheral Headset with id 3 added successfully in computer with id 4.
-Overall Performance: 105.51. Price: 8250.00 - Laptop: Asus ROG (Id: 4)
- Components (6):
-  Overall Performance: 102.50. Price: 1600.00 - CentralProcessingUnit: Intel Xeon (Id: 3) Generation: 9
-  Overall Performance: 87.50. Price: 1250.00 - Motherboard: Asus ROG (Id: 6) Generation: 8
-  Overall Performance: 73.50. Price: 700.00 - PowerSupply: Fortron FSP (Id: 7) Generation: 2
-  Overall Performance: 96.00. Price: 900.00 - RandomAccessMemory: Kingston HyperX (Id: 10) Generation: 4
-  Overall Performance: 102.00. Price: 800.00 - SolidStateDrive: Samsung Evo (Id: 13) Generation: 7
-  Overall Performance: 111.55. Price: 2000.00 - VideoCard: Nvidia GeForce (Id: 17) Generation: 9
- Peripherals (1); Average Overall Performance (70.00):
-  Overall Performance: 70.00. Price: 300.00 - Headset: Razer Thresher (Id: 3) Connection Type: AUX
-Successfully removed Headset with id 3.
-Overall Performance: 105.51. Price: 7950.00 - Laptop: Asus ROG (Id: 4)
- Components (6):
-  Overall Performance: 102.50. Price: 1600.00 - CentralProcessingUnit: Intel Xeon (Id: 3) Generation: 9
-  Overall Performance: 87.50. Price: 1250.00 - Motherboard: Asus ROG (Id: 6) Generation: 8
-  Overall Performance: 73.50. Price: 700.00 - PowerSupply: Fortron FSP (Id: 7) Generation: 2
-  Overall Performance: 96.00. Price: 900.00 - RandomAccessMemory: Kingston HyperX (Id: 10) Generation: 4
-  Overall Performance: 102.00. Price: 800.00 - SolidStateDrive: Samsung Evo (Id: 13) Generation: 7
+Computer with id 4 added successfully.<br>
+Component CentralProcessingUnit with id 3 added successfully in computer with id 4.<br>
+Component Motherboard with id 6 added successfully in computer with id 4.<br>
+Component PowerSupply with id 7 added successfully in computer with id 4.<br>
+Component RandomAccessMemory with id 10 added successfully in computer with id 4.<br>
+Component SolidStateDrive with id 13 added successfully in computer with id 4.<br>
+Component VideoCard with id 17 added successfully in computer with id 4.<br>
+Peripheral Headset with id 3 added successfully in computer with id 4.<br>
+Overall Performance: 105.51. Price: 8250.00 - Laptop: Asus ROG (Id: 4)<br>
+ Components (6):<br>
+  Overall Performance: 102.50. Price: 1600.00 - CentralProcessingUnit: Intel Xeon (Id: 3) Generation: 9<br>
+  Overall Performance: 87.50. Price: 1250.00 - Motherboard: Asus ROG (Id: 6) Generation: 8<br>
+  Overall Performance: 73.50. Price: 700.00 - PowerSupply: Fortron FSP (Id: 7) Generation: 2<br>
+  Overall Performance: 96.00. Price: 900.00 - RandomAccessMemory: Kingston HyperX (Id: 10) Generation: 4<br>
+  Overall Performance: 102.00. Price: 800.00 - SolidStateDrive: Samsung Evo (Id: 13) Generation: 7<br>
+  Overall Performance: 111.55. Price: 2000.00 - VideoCard: Nvidia GeForce (Id: 17) Generation: 9<br>
+ Peripherals (1); Average Overall Performance (70.00):<br>
+  Overall Performance: 70.00. Price: 300.00 - Headset: Razer Thresher (Id: 3) Connection Type: AUX<br>
+Successfully removed Headset with id 3.<br>
+Overall Performance: 105.51. Price: 7950.00 - Laptop: Asus ROG (Id: 4)<br>
+ Components (6):<br>
+  Overall Performance: 102.50. Price: 1600.00 - CentralProcessingUnit: Intel Xeon (Id: 3) Generation: 9<br>
+  Overall Performance: 87.50. Price: 1250.00 - Motherboard: Asus ROG (Id: 6) Generation: 8<br>
+  Overall Performance: 73.50. Price: 700.00 - PowerSupply: Fortron FSP (Id: 7) Generation: 2<br>
+  Overall Performance: 96.00. Price: 900.00 - RandomAccessMemory: Kingston HyperX (Id: 10) Generation: 4<br>
+  Overall Performance: 102.00. Price: 800.00 - SolidStateDrive: Samsung Evo (Id: 13) Generation: 7<br>
   Overall Performance: 111.55. Price: 2000.00 - VideoCard: Nvidia GeForce (Id: 17) Generation: 9
  Peripherals (0); Average Overall Performance (0.00):</td></tr></tbody>
 <tr><th>Input</th></tr><tbody><tr><td>
