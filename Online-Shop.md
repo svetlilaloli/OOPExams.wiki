@@ -126,7 +126,7 @@ NOTE: For each command, except for "**AddComputer**" and "**BuyBest**", you must
 - model – string
 - price – decimal
 
-**Functionality**
+**Functionality**<br>
 Creates a computer with the correct type and adds it to the collection of computers.
 If a computer, with the same id, already exists in the computers collection, throw an ArgumentException with the message "Computer with this id already exists."
 If the computer type is invalid, throw an ArgumentException with the message "Computer type is invalid."
@@ -142,7 +142,7 @@ If it's successful, returns "Computer with id {id} added successfully.".
 - overallPerformance – double
 - generation – int
 
-**Functionality**
+**Functionality**<br>
 Creates a component with the correct type and adds it to the computer with that id, then adds it to the collection of components in the controller.
 If a component, with the same id, already exists in the components collection, throws an ArgumentException with the message "_Component with this id already exists._"<br>
 If the component type is invalid, throws an ArgumentException with the message "_Component type is invalid._"
@@ -153,7 +153,7 @@ If it's successful, returns "Component {component type} with id {component id} a
 - componentType – string
 - computerId – int
 
-**Functionality**
+**Functionality**<br>
 Removes a component, with the given type from the computer with that id, then removes component from the collection of components.
 If it's successful, it returns "Successfully removed {component type} with id {component id}.".
 ##### **AddPeripheral** Command
@@ -167,7 +167,7 @@ If it's successful, it returns "Successfully removed {component type} with id {c
 - overallPerformance – double
 - connectionType – string
 
-**Functionality**
+**Functionality**<br>
 Creates a peripheral, with the correct type, and adds it to the computer with that id, then adds it to the collection of peripherals in the controller.
 If a peripheral, with the same id, already exists in the peripherals collection, it throws an ArgumentException with the message "_Peripheral with this id already exists._"<br>
 If the peripheral type is invalid, throws an ArgumentException with the message "_Peripheral type is invalid._"<br>
@@ -177,7 +177,7 @@ If it's successful, it returns "Peripheral {peripheral type} with id {peripheral
 - peripheralType – string
 - computerId – int
 
-**Functionality**
+**Functionality**<br>
 Removes a peripheral, with the given type from the computer with that id, then removes the peripheral from the collection of peripherals.<br>
 If it's successful, it returns "Successfully removed {peripheral type} with id { peripheral id}.".
  
@@ -185,14 +185,14 @@ If it's successful, it returns "Successfully removed {peripheral type} with id {
 **Parameters**
 - id – int
 
-**Functionality**
+**Functionality**<br>
 Removes a computer, with the given id, from the collection of computers.<br>
 If it's successful, it returns ToString method on the removed computer.
 ##### **BuyBest** Command
 **Parameters**
 - budget – decimal
 
-**Functionality**
+**Functionality**<br>
 Removes the computer with the highest overall performance and with a price, less or equal to the budget, from the collection of computers.
 If there are not any computers in the collection or the budget is insufficient for any computer, throws an ArgumentException with the message "_Can't buy a computer with a budget of ${budget}._"
 If it's successful, it returns ToString method on the removed computer.
@@ -200,10 +200,10 @@ If it's successful, it returns ToString method on the removed computer.
 **Parameters**
 - id – int
 
-**Functionality**
+**Functionality**<br>
 If it's successful, it returns ToString method on the computer with the given id.
 ##### **Close** Command
-**Functionality**
+**Functionality**<br>
 Ends the program.
 ## Input / Output
 You are provided with two interfaces, which will help you with the correct execution process of your program. The interface IEngine and the class, implementing this interface, should read the input and when the program finishes, this class should print the output. ICommandInterpreter and CommandInterpreter are responsible for executing a specific command. Call the appropriate method from the controller, and return the result to the engine class.<br>
