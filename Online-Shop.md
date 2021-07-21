@@ -90,12 +90,15 @@ Note: Be careful, some of the rows have one or two whitespaces at the beginning 
 **void AddComponent(IComponent component)**<br>
 If the components collection contains a component with the same component type, throw an ArgumentException with the message "_Component {component type} already exists in {computer type} with Id {id}._"<br>
 Otherwise, add the component to the components collection.<br>
+
 **IComponent RemoveComponent(string componentType)**<br>
 If the components collection is empty or does not have a component of that type, throw an ArgumentException with the message "_Component {component type} does not exist in {computer type} with Id {id}._"<br>
 Otherwise, remove the component of that type and return it.<br>
+
 **void AddPeripheral(IPeripheral peripheral)**<br>
 If the peripherals collection contains a peripheral with the same peripheral type, throw an ArgumentException with the message "_Peripheral {peripheral type} already exists in {computer type} with Id {id}._"<br>
 Otherwise, add the peripheral to peripherals collection.<br>
+
 **IPeripheral RemovePeripheral(string peripheralType)**<br>
 If the peripherals collection is empty or does not have a peripheral of that type, throw an ArgumentException with the message "_Peripheral {peripheral type} does not exist in {computer type} with Id {id}._"<br>
 Otherwise remove the peripheral of that type and return it.
