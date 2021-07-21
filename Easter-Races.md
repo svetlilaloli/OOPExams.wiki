@@ -2,7 +2,7 @@
 ## Task 1: Structure (50 Points)
 You are given 8 interfaces, and you have to implement their functionality in the correct classes.
 
-It is not required to implement your structure with **Engine**, **CommandHandler**, **ConsoleReader**, **ConsoleWriter**, and enc. It's good practice but it's not required.
+It is not required to implement your structure with **Engine**, **CommandHandler**, **ConsoleReader**, **ConsoleWriter** etc. It's good practice but it's not required.
 
 There are **3** types of **entities** and **3** **repositories** in the application: **Car**, **Driver** and **Race**, and a Repository for each of them:
 ## Car
