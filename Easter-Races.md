@@ -89,20 +89,12 @@ The repository holds information about the entity.
 ### Data
 - Models - A collection of T (entity)
 ### Behavior
-**void Add(T model)**
+**void Add(T model)** - Adds an entity in the collection.
 
-Adds an entity in the collection.
+**bool Remove(T model)** - Removes an entity from the collection.
 
-**bool Remove(T model)**
+**T GetByName(string name)** - Returns an entity with that name.
 
-Removes an entity from the collection.
-
-**T GetByName(string name)**
-
-Returns an entity with that name.
-
-**Collection<T> GetAll()**
-
-Returns all entities (unmodifiable)
+**Collection<T> GetAll()** - Returns all entities (unmodifiable)
 ### Child Classes
 Create **CarRepository**, **DriverRepository**, and **RaceRepository** repositories.
