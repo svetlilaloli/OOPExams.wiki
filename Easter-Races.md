@@ -142,11 +142,11 @@ If the Car is successfully created, the method should return the following messa
 **Functionality**<br>
 Gives the Car with a given name to the Driver with a given name (if exists).
 
-If the Driver does not exist in the DriverRepository, throw InvalidOperationException with a message "__Driver {name} could not be found.__"
+If the Driver does not exist in the DriverRepository, throw InvalidOperationException with a message "_Driver {name} could not be found._"
 
-If the Car does not exist in the CarRepository, throw InvalidOperationException with a message "__Car {name} could not be found.__"
+If the Car does not exist in the CarRepository, throw InvalidOperationException with a message "_Car {name} could not be found._"
 
-If everything is successful you should add the Car to the Driver and return the following message: "__Driver {driver name} received car {car name}.__"
+If everything is successful you should add the Car to the Driver and return the following message: "_Driver {driver name} received car {car name}._"
 ### AddDriverToRace Command
 **Parameters**
 - raceName - string
@@ -155,11 +155,11 @@ If everything is successful you should add the Car to the Driver and return the 
 **Functionality**<br>
 Adds a Driver to the Race.
 
-If the Race does not exist in the RaceRepository, throw an InvalidOperationException with a message: "__Race {name} could not be found.__"
+If the Race does not exist in the RaceRepository, throw an InvalidOperationException with a message: "_Race {name} could not be found._"
 
-If the Driver does not exist in the DriverRepository, throw an InvalidOperationException with a message: "__Driver {name} could not be found.__"
+If the Driver does not exist in the DriverRepository, throw an InvalidOperationException with a message: "_Driver {name} could not be found._"
 
-If everything is successful, you should add the Driver to the Race and return the following message: "__Driver {driver name} added in {race name} race.__"
+If everything is successful, you should add the Driver to the Race and return the following message: "_Driver {driver name} added in {race name} race._"
 ### CreateRace Command
 **Parameters**
 - name - string
@@ -168,9 +168,9 @@ If everything is successful, you should add the Driver to the Race and return th
 **Functionality**<br>
 Creates a Race with the given name and laps and adds it to the RaceRepository.
 
-If the Race with the given name already exists, throw an InvalidOperationException with a message: "__Race {name} is already create.__"
+If the Race with the given name already exists, throw an InvalidOperationException with a message: "_Race {name} is already create._"
 
-If everything is successful you should return the following message: "__Race {name} is created.__"
+If everything is successful you should return the following message: "_Race {name} is created._"
 ### StartRace Command
 **Parameters**<br>
 - raceName - string
@@ -178,14 +178,14 @@ If everything is successful you should return the following message: "__Race {na
 **Functionality**<br>
 This method is the big deal. If everything is valid, you should arrange all Drivers and then return the three fastest Drivers. To do this you should sort all Drivers in descending order by the result of the CalculateRacePoints method in the Car object. In the end, if everything is valid remove this Race from the race repository.
 
-If the Race does not exist in RaceRepository, throw an InvalidOperationException with a message: "__Race {name} could not be found.__"
+If the Race does not exist in RaceRepository, throw an InvalidOperationException with a message: "_Race {name} could not be found._"
 
-If the participants in the race are less than 3, throw an InvalidOperationException with a message: "__Race {race name} cannot start with less than 3 participants.__"
+If the participants in the race are less than 3, throw an InvalidOperationException with a message: "_Race {race name} cannot start with less than 3 participants._"
 
 If everything is successful, you should return the following message:<br>
-"__Driver {first driver name} wins {race name} race.__"
-"__Driver {second driver name} is second in {race name} race.__"
-"__Driver {third driver name} is third in {race name} race.__"
+"_Driver {first driver name} wins {race name} race._"<br>
+"_Driver {second driver name} is second in {race name} race._"<br>
+"_Driver {third driver name} is third in {race name} race._"
 ### End Command
 Exit the program.
 ## Input / Output
@@ -222,5 +222,81 @@ CreateCar Sports Mazda 350<br>
 AddCarToDriver Brian Mazda<br>
 AddDriverToRace Daytona Brian<br>
 StartRace Daytona<br>
-End</td><tr>
-
+End</td></tr>
+<tr><th>Output</th></tr>
+<tr><td>Driver Michael is created.<br>
+Driver Peter is created.<br>
+SportsCar Porsche is created.<br>
+MuscleCar Mustang is created.<br>
+MuscleCar Corvette is created.<br>
+Race Daytona is created.<br>
+Driver Michael received car Porsche.<br>
+Driver Peter received car Mustang.<br>
+Driver Michael received car Corvette.<br>
+Race Daytona cannot start with less than 3 participants.<br>
+Driver Michael added in Daytona race.<br>
+Driver Peter added in Daytona race.<br>
+Race Daytona cannot start with less than 3 participants.<br>
+Driver Brian is created.<br>
+Driver Brian could not participate in race.<br>
+SportsCar Mazda is created.<br>
+Driver Brian received car Mazda.<br>
+Driver Brian added in Daytona race.<br>
+Driver Michael wins Daytona race.<br>
+Driver Peter is second in Daytona race.<br>
+Driver Brian is third in Daytona race.</td></tr>
+<tr><th>Input</th></tr>
+<tr><td>CreateDriver Kevin<br>
+CreateDriver Kevin<br>
+CreateDriver Jose<br>
+CreateCar Sports Ford 500<br>
+CreateCar Sports Kia 300<br>
+CreateCar Muscle Ford 550<br>
+CreateCar Muscle Ford 550<br>
+StartRace LeMans<br>
+CreateRace LeMans 4<br>
+AddDriverToRace Dakar Kevin<br>
+AddDriverToRace LeMans Jose<br>
+AddDriverToRace LeMans Kevin<br>
+AddCarToDriver Kevin Ford<br>
+AddDriverToRace LeMans Kevin<br>
+CreateCar Sports Porsche 380<br>
+CreateCar Muscle Mustang 490<br>
+CreateCar Muscle Dodge 500<br>
+CreateRace Daytona 2<br>
+CreateDriver Michael<br>
+CreateDriver Peter<br>
+AddCarToDriver Michael Porsche<br>
+AddCarToDriver Peter Mustang<br>
+AddDriverToRace LeMans Michael<br>
+AddDriverToRace LeMans Peter<br>
+StartRace LeMans<br>
+End</td></tr>
+<tr><th>Output</th></tr>
+<tr><td>Driver Kevin is created.<br>
+Driver Kevin is already created.<br>
+Name Jose cannot be less than 5 symbols.<br>
+Invalid horse power: 500.<br>
+Model Kia cannot be less than 4 symbols.<br>
+MuscleCar Ford is created.<br>
+Car Ford is already create.<br>
+Race LeMans could not be found.<br>
+Race LeMans is created.<br>
+Race Dakar could not be found.<br>
+Driver Jose could not be found.<br>
+Driver Kevin could not participate in race.<br>
+Driver Kevin received car Ford.<br>
+Driver Kevin added in LeMans race.<br>
+SportsCar Porsche is created.<br>
+MuscleCar Mustang is created.<br>
+MuscleCar Dodge is created.<br>
+Race Daytona is created.<br>
+Driver Michael is created.<br>
+Driver Peter is created.<br>
+Driver Michael received car Porsche.<br>
+Driver Peter received car Mustang.<br>
+Driver Michael added in LeMans race.<br>
+Driver Peter added in LeMans race.<br>
+Driver Peter wins LeMans race.<br>
+Driver Kevin is second in LeMans race.<br>
+Driver Michael is third in LeMans race.</td></tr></table>
