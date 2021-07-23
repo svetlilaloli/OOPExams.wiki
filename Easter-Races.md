@@ -76,7 +76,7 @@ string name
 This method adds a Driver to the Race if the Driver is valid. If the Driver is not valid, throw an Exception with the appropriate message.<br>
 Exceptions are:
 - If a Driver is a **null** throw an ArgumentNullException with the message "_Driver cannot be null._"
-- If a Driver cannot participate in the Race (the Driver doesn't own a Car) throw an ArgumentException with the message "__Driver {driver name} could not participate in race.__"
+- If a Driver cannot participate in the Race (the Driver doesn't own a Car) throw an ArgumentException with the message "_Driver {driver name} could not participate in race._"
 - If the Driver already exists in the Race throw an ArgumentNullException with the message:
 "_Driver {driver name} is already added in {race name} race._"
 ### Constructor
