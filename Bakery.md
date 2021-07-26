@@ -98,3 +98,112 @@ Return a string with the following format:<br>
 Type: {table type}<br>
 Capacity: {table capacity}<br>
 Price per Person: {price per person for the current table}_"
+## Task 2: Business Logic (150 points)
+### The Controller Class
+The business logic of the program should be concentrated around several commands. You are given interfaces, which you have to implement in the correct classes.
+
+Note: The Controller class SHOULD NOT handle exceptions! The tests are designed to expect exceptions, not messages!
+The first interface is IController. You must create a Controller class, which implements the interface and implements all of its methods. The constructor of Controller does not take any arguments. The given methods should have the logic described for each in the Commands section.
+
+#### Data
+There are several commands which control the business logic of the application. They are stated below. Also, the controller class holds all bakedFoods, drinks, and tables:
+- bakedFoods – List of foods –  foods offered by the restaurant
+- drinks – List of drinks – the drinks the restaurant offers
+- tables – List of tables – all tables in the restaurant
+
+The main functionality is represented by these public methods:
+Also, 
+
+NOTE: The Controller class should not handle any exceptions. That should be the responsibility of the class, which reads the commands and passes them to the Controller. 
+#### Commands
+There are several commands, which control the business logic of the application. They are stated below.
+
+**AddFood Command**<br>
+**Parameters**
+- Type – string
+- Name –  string
+- Price – decimal
+
+**Functionality**<br>
+Creates food with the correct type. If the food is created successful, returns:<br>
+"_Added {baked food name} ({baked food type}) to the menu_" 
+
+**AddDrink Command**<br>
+**Parameters**
+- Type – string
+- Name –  string
+- Portion – int
+- Brand - string
+
+**Functionality**<br>
+Creates a drink with the correct type. If the drink is created successful, returns:<br>
+"_Added {drink name} ({drink brand}) to the drink menu_"
+
+**AddTable Command**<br>
+**Parameters**
+- Type - string
+- TableNumber – int
+- Capacity - int
+
+**Functionality**<br>
+Creates a table with the correct type and returns:<br>
+"_Added table number {table number} in the bakery_"
+
+**ReserveTable Command**<br>
+**Parameters**
+- NumberOfPeople – int
+
+**Functionality**<br>
+Finds a table that is not reserved, and its capacity is enough for the number of people provided. If there are no such table returns:<br>
+"_No available table for {numberOfPeople} people_"
+
+In the other case reserves the table and returns:<br>
+"_Table {table number} has been reserved for {numberOfPeople} people_"
+
+**OrderFood Command**<br>
+**Parameters**
+- TableNumber - int
+- FoodName - string
+
+**Functionality**<br>
+Finds the table with that number and the food with that name on the menu. If there are no such table returns:<br>
+"_Could not find table {tableNumber}_"
+
+If there are no such food returns:<br>
+"_No {bakedFoodName} in the menu_"
+
+In other case orders the food for that table and returns:<br>
+"_Table {tableNumber} ordered {bakedFoodName}_"
+
+**OrderDrink Command**<br>
+**Parameters**
+- TableNumber - int
+- DrinkName – string
+- DrinkBrand - string
+
+**Functionality**<br>
+Finds the table with that number and finds the drink with that name and brand. If there is no such table, it returns:<br>
+"_Could not find table {tableNumber}_"
+
+If there isn’t such drink, it returns:<br>
+"_There is no {drinkName} {drinkBrand} available_"
+
+In other case, it orders the drink for that table and returns:<br>
+"_Table {tableNumber} ordered {drinkName} {drinkBrand}_"
+
+**LeaveTable Command**<br>
+**Parameters**
+- TableNumber - int
+
+**Functionality**<br>
+Finds the table with the same table number. Gets the bill for that table and clears it. Finally returns:<br>
+"_Table: {tableNumber}<br>
+Bill: {table bill:f2}_"
+
+**GetFreeTablesInfo Command**<br>
+**Functionality**<br>
+Finds all not reserved tables and for each table returns the table info.
+
+**GetTotalIncome Command**<br>
+Returns the total income for the restaurant for all orders.<br>
+"_Total income: {income:f2}lv_"
