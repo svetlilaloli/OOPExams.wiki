@@ -207,3 +207,110 @@ Finds all not reserved tables and for each table returns the table info.
 **GetTotalIncome Command**<br>
 Returns the total income for the restaurant for all orders.<br>
 "_Total income: {income:f2}lv_"
+### Input / Output
+You are provided with one interface, which will help you with the correct execution process of your program. The interface is IEngine and the class implementing this interface should read the input and when the program finishes, this class should print the output.
+You are given the Engine class with written logic in it. In order the code to be compiled, some parts are commented, don’t forget to comment them out. The try-catch block is also commented in order for the program to throw exceptions and for you to see them, comment it out when you are ready with this too.
+### Input
+Below, you can see the format in which each command will be given in the input:
+- AddFood {type} {name} {price}
+- AddDrink {type} {name} {Portion} {brand}
+- AddTable {type} {tableNumber} {capacity}
+- ReserveTable {numberOfPeople}
+- OrderFood {tableNumber} {foodName}
+- OrderDrink {tableNumber} {drinkName} {drinkBrand}
+- LeaveTable {tableNumber}
+- GetFreeTablesInfo
+- GetTotalIncome
+- END
+### Output
+Print the output from each command when issued. If an exception is thrown during any of the commands' execution, print the exception message.
+### Examples
+<table><tr><th>Input</th></tr>
+<tr><td>AddFood Bread White 2.90<br>
+AddDrink Water Spring 500 Divna<br>
+AddTable InsideTable 1 10<br>
+AddTable OutsideTable 2 20<br>
+ReserveTable 5<br>
+OrderFood 1 White<br>
+OrderDrink 1 Spring Divna<br>
+GetFreeTablesInfo<br>
+LeaveTable 1<br>
+GetTotalIncome<br>
+END</td></tr>
+<tr><th>Output</th></tr>
+<tr><td>Added White (Bread) to the menu<br>
+Added Spring (Divna) to the drink menu<br>
+Added table number 1 in the bakery<br>
+Added table number 2 in the bakery<br>
+Table 1 has been reserved for 5 people<br>
+Table 1 ordered White<br>
+Table 1 ordered Spring Divna<br>
+Table: 2<br>
+Type: OutsideTable<br>
+Capacity: 20<br>
+Price per Person: 3.50<br>
+Table: 1<br>
+Bill: 16.90<br>
+Total income: 16.90lv</td></tr>
+<tr><th>Input</th></tr>
+<tr><td>AddFood Bread Healthy 2.90<br>
+AddFood Cake Choco 12.90<br>
+AddDrink Water Spring -500 Divna<br>
+AddDrink Tea HerbalTea 200 Bio<br>
+AddTable InsideTable 1 10<br>
+AddTable InsideTable 2 12<br>
+AddTable InsideTable 3 11<br>
+AddTable OutsideTable 4 20<br>
+AddTable OutsideTable 5 -2<br>
+AddTable OutsideTable 6 10<br>
+ReserveTable 5<br>
+ReserveTable 1<br>
+ReserveTable 2<br>
+OrderFood 1 Healthy<br>
+OrderFood 2 Choco<br>
+OrderFood 3 Choco<br>
+OrderFood 4 Choco<br>
+OrderDrink 1 Spring Divna<br>
+OrderDrink 2 Spring Divna<br>
+OrderDrink 2 Spring Herbal<br>
+OrderDrink 3 Spring Monin<br>
+GetFreeTablesInfo<br>
+LeaveTable 1<br>
+LeaveTable 2<br>
+GetTotalIncome<br>
+END</td></tr>
+<tr><th>Output</th></tr>
+<tr><td>Added Healthy (Bread) to the menu<br>
+Added Choco (Cake) to the menu<br>
+Portion cannot be less or equal to zero<br>
+Added HerbalTea (Bio) to the drink menu<br>
+Added table number 1 in the bakery<br>
+Added table number 2 in the bakery<br>
+Added table number 3 in the bakery<br>
+Added table number 4 in the bakery<br>
+Capacity has to be greater than 0<br>
+Added table number 6 in the bakery<br>
+Table 1 has been reserved for 5 people<br>
+Table 2 has been reserved for 1 people<br>
+Table 3 has been reserved for 2 people<br>
+Table 1 ordered Healthy<br>
+Table 2 ordered Choco<br>
+Table 3 ordered Choco<br>
+Table 4 ordered Choco<br>
+There is no Spring Divna available<br>
+There is no Spring Divna available<br>
+There is no Spring Herbal available<br>
+There is no Spring Monin available<br>
+Table: 4<br>
+Type: OutsideTable<br>
+Capacity: 20<br>
+Price per Person: 3.50<br>
+Table: 6<br>
+Type: OutsideTable<br>
+Capacity: 10<br>
+Price per Person: 3.50<br>
+Table: 1<br>
+Bill: 15.40<br>
+Table: 2<br>
+Bill: 15.40<br>
+Total income: 30.80lv</td></tr></table>
