@@ -128,4 +128,112 @@ The Priest only has one special behavior (every other behavior is inherited):
 For a character to heal another character, **both** of them need to be **alive**.
 
 If this is true, the receiving character’s health increases by the healer’s ability points.
+## Task 2: Business Logic (150 points)
+## The Controller Class
+The business logic of the program should be concentrated around several commands. Implement a class called **WarController**, which will hold the main functionality.
+
+The War Controller keeps track of the **character party** and the **item pool** (the items in the game, which can be picked up).
+
+Note: The WarController class SHOULD NOT handle exceptions! The tests are designed to expect exceptions, not messages!
+The main functionality is represented by these public methods:
+
+Note: WarController class methods are called from the Engine so these methods must NOT receive the command parameter (the first argument from the input line) as part of the arguments!
+### Commands
+There are several commands that control the business logic of the application and you are supposed to build. 
+They are stated below.
+#### JoinParty Command
+**Parameters**
+- characterType – string
+- name – string
+
+**Functionality**<br>
+Creates a character and adds them to the party.
+
+If the character type is invalid, throw an ArgumentException with the message "_Invalid character type "{characterType}"!_"
+
+Returns the string "_{name} joined the party!_"
+#### AddItemToPool Command
+**Parameters**
+- itemName – string
+
+**Functionality**<br>
+Creates an item and adds it to the item pool.
+
+If the item type is invalid, throw an ArgumentException with the message "_Invalid item "{name}"!_"
+
+Returns the string "_{itemName} added to pool._"
+#### PickUpItem Command
+**Parameters**
+- characterName – string
+
+**Functionality**<br>
+Makes the character with the specified name pick up the last item in the item pool and add it to his/her bag.
+
+If the character doesn’t exist in the party, throw an ArgumentException with the message "_Character {name} not found!_"
+
+If there are no items left in the pool, throw an InvalidOperationException with the message "_No items left in pool!_"
+
+Returns the string "_{characterName} picked up {itemName}!_"
+#### UseItem Command
+**Parameters**
+- characterName – a string
+- itemName – string
+
+**Functionality**<br>
+Makes the character with that name use an item with that name from their bag.
+
+If the character doesn’t exist in the party, throw an ArgumentException with the message "_Character {name} not found!_"
+
+The rest of the exceptions should be processed by the called functionality (empty bag, etc.)
+
+Returns the string "_{character.Name} used {itemName}._"
+#### GetStats Command
+**Parameters**
+- No parameters.
+
+**Functionality**<br>
+Returns info about all characters, sorted by whether they are alive (descending), then by their health (descending).
+
+The format of a single character is:<br>
+"_{name} - HP: {health}/{baseHealth}, AP: {armor}/{baseArmor}, Status: {Alive/Dead}_"
+
+Returns the formatted character info for each character, separated by a new line.
+#### Attack Command
+**Parameters**
+- attackerName – string
+- receiverName – string
+
+**Functionality**<br>
+Makes the attacker attack the receiver.
+
+If any character doesn’t exist in the party, throw an ArgumentException with the message "_Character {name} not found!_"<be>
+Check the Attacker first and then the receiver. 
+
+If the attacker cannot attack, throw an ArgumentException with the message "_{attacker.Name} cannot attack!_"
+
+The command output is in the following format:<br>
+"_{attackerName} attacks {receiverName} for {attacker.AbilityPoints} hit points! {receiverName} has {receiverHealth}/{receiverBaseHealth} HP and {receiverArmor}/{receiverBaseArmor} AP left!_"
+
+If the attacker ends up killing the receiver, add a new line, plus "_{receiver.Name} is dead!_" to the output.
+
+Returns the formatted string
+#### Heal Command
+**Parameters**
+- healerName – a string
+- healingReceiverName – string
+
+**Functionality**<br>
+Makes the healer heal the healing receiver.
+
+If any character doesn’t exist in the party, throw an ArgumentException with the message "_Character {name} not found!_".<be>
+Check the Healer first and then the receiver. 
+
+If the healer cannot heal, throw an ArgumentException with the message "_{healerName} cannot heal!_"
+
+The command output is in the following format:<br>
+"_{healer.Name} heals {receiver.Name} for {healer.AbilityPoints}! {receiver.Name} has {receiver.Health} health now!_"
+
+Returns the formatted string.
+
+
 
