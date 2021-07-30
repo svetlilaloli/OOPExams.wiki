@@ -236,7 +236,7 @@ The command output is in the following format:<br>
 Returns the formatted string.
 ## Input / Output
 ### Input
-- You will receive commands until the "END" command is received.
+You will receive commands until the "END" command is received.
 
 Below, you can see the format in which each command will be given in the input:
 - JoinParty {Alliance/Horde} {class} {name}
