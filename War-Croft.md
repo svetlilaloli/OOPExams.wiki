@@ -1,4 +1,4 @@
-# WarCroft`
+# WarCroft
 ## Task 1: Structure (50 points)
 ### Item
 This is a base class for any items and it should not be able to be instantiated.<br>
@@ -53,60 +53,79 @@ A Bag should take the following values upon initialization:
 int capacity
 ```
 ### Backpack
-This is a type of bag with 100 capacity.
-Satchel
-This is a type of bag with 20 capacity.
-Character
+This is a type of bag with **100 capacity**.
+### Satchel
+This is a type of bag with **20 capacity**.
+### Character
 This is a base class for any characters and it should not be able to be instantiated. The class is just started in the skeleton so you will have to finish it. 
-Data
-•	Name – a string (cannot be null or whitespace).
-o	Throw an ArgumentException with the message "Name cannot be null or whitespace!"
-•	BaseHealth – a floating-point number – the starting and also the maximum health a character can have
-•	Health – a floating-point number (current health).
-o	Health (current health) should never be more than the BaseHealth or less than 0. 
-•	BaseArmor – a floating-point number – the starting armor a character has
-•	Armor – a floating-point number (current armor)
-o	Armor – the current amount of armor left – can not be less than 0.
-•	AbilityPoints – a floating-point number
-•	Bag – a parameter of type Bag
-•	IsAlive – boolean value (default value: True)
-Behavior
+#### Data
+- Name – a string (cannot be null or whitespace).
+    - Throw an ArgumentException with the message "_Name cannot be null or whitespace!_"
+- BaseHealth – a floating-point number – the starting and also the maximum health a character can have
+- Health – a floating-point number (current health).
+    - Health (current health) should never be more than the BaseHealth or less than 0. 
+- BaseArmor – a floating-point number – the starting armor a character has
+- Armor – a floating-point number (current armor)
+    - Armor – the current amount of armor left – can not be less than 0.
+- AbilityPoints – a floating-point number
+- Bag – a parameter of type Bag
+- IsAlive – boolean value (default value: **True**)
+#### Behavior
 Each character has the following behavior:
-void TakeDamage(double hitPoints)
-For a character to take damage, they need to be alive.
-The character takes damage equal to the hit points. Taking damage works like so:
-The character’s armor is reduced by the hit point amount, then if there are still hit points left, they take that amount of health damage.
+
+**void TakeDamage(double hitPoints)**<br>
+For a character to take damage, they need to be **alive**.
+
+The character takes damage equal to the hit points. Taking damage works like so:<br>
+The character’s armor is reduced by the hit point amount, then if there are still hit points left, they take that amount of health damage.<br>
 If the character’s health drops to zero, the character dies (IsAlive become false)
+
 Example: Health: 100, Armor: 30, Hit Points: 40  Health: 90, Armor: 0
-void UseItem(Item item)
-For a character to use an item, they need to be alive.
+
+**void UseItem(Item item)**<br>
+For a character to use an item, they need to be **alive**.
+
 The item affects the character with the item effect.
-Constructor
+
+**Constructor**<br>
 A character should take the following values upon initialization:
+```c#
 string name, double health, double armor, double abilityPoints, Bag bag
-Warrior
-The Warrior is a special class, who can attack other characters (implements IAttacker).
-Data
-The Warrior class always has 100 Base Health, 50 Base Armor, 40 Ability Points, and a Satchel as a bag.
-Constructor
+```
+### Warrior
+The Warrior is a special class, who can attack other characters (implements **IAttacker**).
+#### Data
+The Warrior class always has **100 Base Health**, **50 Base Armor**, **40 Ability Points**, and a **Satchel** as a bag.
+
+**Constructor**<br>
 The Warrior only needs a name for initialization:
+```c#
 string name
-Behavior
+```
+#### Behavior
 The warrior only has one special behavior (every other behavior is inherited):
-void Attack(Character character)
-For a character to attack another character, both of them need to be alive.
-If the character they are trying to attack is the same character, throw an InvalidOperationException with the message "Cannot attack self!"
-If all of those checks pass, the receiving character takes damage equal to the attacking character’s ability points. The damage is subtracted from the armor points first and once there is no more armor points, from the health points of the receiver.  
-Priest
-The Priest is a special class, who can heal other characters (implements IHealer).
-Data
-The Priest class always has 50 Base Health, 25 Base Armor, 40 Ability Points, and a Backpack as a bag.
-Constructor
+
+**void Attack(Character character)**<br>
+For a character to attack another character, **both** of them need to be **alive**.
+
+If the character they are trying to attack is the same character, throw an InvalidOperationException with the message "_Cannot attack self!_"
+
+If all of those checks pass, the receiving character takes damage equal to the attacking character’s ability points. The damage is subtracted from the armor points first and once there are no more armor points, from the health points of the receiver.  
+### Priest
+The Priest is a special class, who can heal other characters (implements **IHealer**).
+#### Data
+The Priest class always has **50 Base Health**, **25 Base Armor**, **40 Ability Points**, and a **Backpack** as a bag.
+
+**Constructor**<br>
 The Priest only needs a name for initialization:
+```c#
 string name
-Behavior
+```
+#### Behavior
 The Priest only has one special behavior (every other behavior is inherited):
-void Heal(Character character)
-For a character to heal another character, both of them need to be alive.
+
+**void Heal(Character character)**<br>
+For a character to heal another character, **both** of them need to be **alive**.
+
 If this is true, the receiving character’s health increases by the healer’s ability points.
 
