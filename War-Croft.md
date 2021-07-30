@@ -234,6 +234,152 @@ The command output is in the following format:<br>
 "_{healer.Name} heals {receiver.Name} for {healer.AbilityPoints}! {receiver.Name} has {receiver.Health} health now!_"
 
 Returns the formatted string.
+## Input / Output
+### Input
+- You will receive commands until the "END" command is received.
 
+Below, you can see the format in which each command will be given in the input:
+- JoinParty {Alliance/Horde} {class} {name}
+- AddItemToPool {itemName}
+- PickUpItem {characterName}
+- UseItem {characterName} {itemName}
+- GetStats
+- Attack {attackerName} {attackTargetName}
+- Heal {healerName} {healingTargetName}
+### Output
+Print the output from each command when issued. When the game is over, print "_Final stats:_" and the output from the GetStats command.
 
-
+If an exception is thrown during any of the commands’ execution, print:
+- "Parameter Error: " plus the message of the exception if it’s an ArgumentException
+- "Invalid Operation: " plus the message of the exception if it’s an InvalidOperationException
+### Constraints
+- The commands will always be in the provided format.
+### Examples
+<table><tr><th>Input</th></tr>
+<tr><td>JoinParty Warrior Gosho<br>
+JoinParty Warrior Pesho<br>
+AddItemToPool HealthPotion<br>
+AddItemToPool FirePotion<br>
+PickUpItem Gosho<br>
+JoinParty Priest Ivan<br>
+Attack Gosho Pesho<br>
+Attack Gosho Pesho<br>
+Attack Gosho Pesho<br>
+Heal Ivan Pesho<br>
+Attack Gosho Ivan<br>
+Attack Gosho Ivan<br>
+Attack Gosho Pesho<br>
+Attack Gosho Pesho<br>
+Attack Gosho Pesho<br>
+END</td></tr>
+<tr><th>Output</th></tr>
+<tr><td>Gosho joined the party!<br>
+Pesho joined the party!<br>
+HealthPotion added to pool.<br>
+FirePotion added to pool.<br>
+Gosho picked up FirePotion!<br>
+Ivan joined the party!<br>
+Gosho attacks Pesho for 40 hit points! Pesho has 100/100 HP and 10/50 AP left!<br>
+Gosho attacks Pesho for 40 hit points! Pesho has 70/100 HP and 0/50 AP left!<br>
+Gosho attacks Pesho for 40 hit points! Pesho has 30/100 HP and 0/50 AP left!<br>
+Ivan heals Pesho for 40! Pesho has 70 health now!<br>
+Gosho attacks Ivan for 40 hit points! Ivan has 35/50 HP and 0/25 AP left!<br>
+Gosho attacks Ivan for 40 hit points! Ivan has 0/50 HP and 0/25 AP left!<br>
+Ivan is dead!<br>
+Gosho attacks Pesho for 40 hit points! Pesho has 30/100 HP and 0/50 AP left!<br>
+Gosho attacks Pesho for 40 hit points! Pesho has 0/100 HP and 0/50 AP left!<br>
+Pesho is dead!<br>
+Invalid Operation: Must be alive to perform this action!<br>
+Final stats:<br>
+Gosho - HP: 100/100, AP: 50/50, Status: Alive<br>
+Pesho - HP: 0/100, AP: 0/50, Status: Dead<br>
+Ivan - HP: 0/50, AP: 0/25, Status: Dead</td></tr>
+<tr><th>Input</th></tr>
+<tr><td>JoinParty Warrior Gosho<br>
+JoinParty Warrior Pesho<br>
+AddItemToPool HealthPotion<br>
+AddItemToPool FirePotion<br>
+PickUpItem Pesho<br>
+PickUpItem Gosho<br>
+PickUpItem Pesho<br>
+UseItem Pesho HealthPotion<br>
+UseItem Pesho FirePotion<br>
+AddItemToPool FirePotion<br>
+PickUpItem Gosho<br>
+JoinParty Warrior Ivan<br>
+Attack Ivan Gosho<br>
+Attack Ivan Gosho<br>
+Attack Ivan Gosho<br>
+Attack Gosho Ivan<br>
+Attack Ivan Gosho<br>
+Attack Ivan Pesho<br>
+Attack Ivan Pesho<br>
+Attack Ivan Pesho<br>
+END</td></tr>
+<tr><th>Output</th></tr>
+<tr><td>Gosho joined the party!<br>
+Pesho joined the party!<br>
+HealthPotion added to pool.<br>
+FirePotion added to pool.<br>
+Pesho picked up FirePotion!<br>
+Gosho picked up HealthPotion!<br>
+Invalid Operation: No items left in pool!<br>
+Parameter Error: No item with name HealthPotion in bag!<br>
+Pesho used FirePotion.<br>
+FirePotion added to pool.<br>
+Gosho picked up FirePotion!<br>
+Ivan joined the party!<br>
+Ivan attacks Gosho for 40 hit points! Gosho has 100/100 HP and 10/50 AP left!<br>
+Ivan attacks Gosho for 40 hit points! Gosho has 70/100 HP and 0/50 AP left!<br>
+Ivan attacks Gosho for 40 hit points! Gosho has 30/100 HP and 0/50 AP left!<br>
+Gosho attacks Ivan for 40 hit points! Ivan has 100/100 HP and 10/50 AP left!<br>
+Ivan attacks Gosho for 40 hit points! Gosho has 0/100 HP and 0/50 AP left!<br>
+Gosho is dead!<br>
+Ivan attacks Pesho for 40 hit points! Pesho has 80/100 HP and 10/50 AP left!<br>
+Ivan attacks Pesho for 40 hit points! Pesho has 50/100 HP and 0/50 AP left!<br>
+Ivan attacks Pesho for 40 hit points! Pesho has 10/100 HP and 0/50 AP left!<br>
+Final stats:<br>
+Ivan - HP: 100/100, AP: 10/50, Status: Alive<br>
+Pesho - HP: 10/100, AP: 0/50, Status: Alive<br>
+Gosho - HP: 0/100, AP: 0/50, Status: Dead</td></tr>
+<tr><th>Input</th></tr>
+<tr><td>JoinParty Warrior Gosho<br>
+JoinParty Warrior Ivan<br>
+Attack Gosho Gosho<br>
+PickUpItem Gosho<br>
+AddItemToPool InvalidItem<br>
+AddItemToPool HealthPotion<br>
+UseItem Gosho InvalidItem<br>
+UseItem Gosho HealthPotion<br>
+PickUpItem InvalidCharacter<br>
+Attack Ivan Ivan<br>
+Attack Pesho Ivan<br>
+Attack Ivan Pesho<br>
+Attack A B<br>
+Attack Ivan Gosho<br>
+Attack Ivan Gosho<br>
+Attack Ivan Gosho<br>
+Attack Ivan Gosho<br>
+END</td></tr>
+<tr><th>Output</th></tr>
+<tr><td>Gosho joined the party!<br>
+Ivan joined the party!<br>
+Invalid Operation: Cannot attack self!<br>
+Invalid Operation: No items left in pool!<br>
+Parameter Error: Invalid item "InvalidItem"!<br>
+HealthPotion added to pool.<br>
+Invalid Operation: Bag is empty!<br>
+Invalid Operation: Bag is empty!<br>
+Parameter Error: Character InvalidCharacter not found!<br>
+Invalid Operation: Cannot attack self!<br>
+Parameter Error: Character Pesho not found!<br>
+Parameter Error: Character Pesho not found!<br>
+Parameter Error: Character A not found!<br>
+Ivan attacks Gosho for 40 hit points! Gosho has 100/100 HP and 10/50 AP left!<br>
+Ivan attacks Gosho for 40 hit points! Gosho has 70/100 HP and 0/50 AP left!<br>
+Ivan attacks Gosho for 40 hit points! Gosho has 30/100 HP and 0/50 AP left!<br>
+Ivan attacks Gosho for 40 hit points! Gosho has 0/100 HP and 0/50 AP left!<br>
+Gosho is dead!<br>
+Final stats:<br>
+Ivan - HP: 100/100, AP: 50/50, Status: Alive<br>
+Gosho - HP: 0/100, AP: 0/50, Status: Dead</td></tr></table>
