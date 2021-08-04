@@ -17,6 +17,7 @@ int comfort, decimal price
 ```
 ### Child Classes
 There are several concrete types of Decoration:
+
 **Ornament**
 
 Has 1 comfort and its price is 5.
