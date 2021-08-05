@@ -162,3 +162,100 @@ The decoration repository is a repository for the decorations that are in the Aq
 
 **IDecoration FindByType(string type)**
 - Returns the first decoration of the given type if there is. Otherwise, returns null.
+# Task 2: Business Logic (150 points)
+## The Controller Class
+The business logic of the program should be concentrated around several commands. You are given interfaces, which you have to implement in the correct classes.
+
+Note: The Controller class SHOULD NOT handle exceptions! The tests are designed to expect exceptions, not messages!
+
+The first interface is **IController**. You must create a **Controller** class, which implements the interface and implements all of its methods. The constructor of Controller does not take any arguments. The given methods should have the logic described for each in the Commands section.
+### Data
+You need to keep track of some things, this is why you need some private fields in your controller class:
+- decorations - DecorationRepository 
+- aquariums - collection of IAquarium
+### Commands
+There are several commands, which control the business logic of the application. They are stated below. The Aquarium name passed to the methods will always be valid!
+
+#### AddAquarium Command
+**Parameters**
+- aquariumType - string
+- aquariumName - string
+
+**Functionality**
+
+Adds an Aquarium. Valid types are "**FreshwaterAquarium**" and "**SaltwaterAquarium**".<br>
+If the Aquarium type is invalid, you have to throw an InvalidOperationException with the following message: "_Invalid aquarium type._"<br>
+If the Aquarium is added successfully, the method should return the following string: "_Successfully added {aquariumType}._"
+
+#### AddDecoration Command
+**Parameters**
+- type - string
+
+**Functionality**
+
+Creates a decoration of the given type and adds it to the **DecorationRepository**. Valid types are: "**Ornament**" and "**Plant**". If the decoration type is invalid, throw an InvalidOperationException with the message: "_Invalid decoration type._"<br>
+The method should return the following string if the operation is successful: "_Successfully added {decorationType}._"
+#### InsertDecoration Command
+**Parameters**
+- aquariumName - string
+- decorationType - string
+
+**Functionality**
+
+Adds the desired Decoration to the Aquarium with the given name. You have to remove the Decoration from the DecorationRepository if the insert is successful.
+
+If there is no such decoration, you have to throw an InvalidOperationException with the following message: "_There isn't a decoration of type {decorationType}._"<br>
+If no errors are thrown, return a string with the following message: "_Successfully added {decorationType} to {aquariumName}._".
+#### AddFish Command
+**Parameters**
+- aquariumName - string
+- fishType - string
+- fishName - string
+- fishSpecies - string
+- price - decimal
+
+**Functionality**
+
+Adds the desired Fish to the **Aquarium** with the given name. Valid Fish types are: "**FreshwaterFish**", "**SaltwaterFish**".
+
+If the Fish type is invalid, you have to throw an InvalidOperationException with the following message: "_Invalid fish type._".
+If no errors are thrown, return one of the following messages: 
+- "_Water not suitable._" - if the Fish cannot live in the Aquarium
+- "_Successfully added {fishType} to {aquariumName}._" - if the Fish is added successfully in the Aquarium
+
+#### FeedFish Command
+**Parameters**
+- aquariumName - string
+
+**Functionality**
+
+Feeds all Fish in the Aquarium with the given name.<br>
+Returns a string with information about how many fish were fed, in the following format: "_Fish fed: {fedCount}_"
+#### CalculateValue Command
+**Parameters**
+- aquariumName - string
+
+**Functionality**
+Calculates the value of the Aquarium with the given name. It is calculated by the sum of all Fish’s and Decorations’ prices in the Aquarium.<br>
+Return a string in the following format: "_The value of Aquarium {aquariumName} is {value}._". The value should be formatted to the 2nd decimal place!
+
+####Report Command
+**Functionality**
+
+Returns information about each aquarium. You can use the overridden GetInfo Aquarium method.
+"_{aquariumName} ({aquariumType}):_<br>
+_Fish: {fishName1}, {fishName2}, {fishName3} (…) / none_<br>
+_Decorations: {decorationsCount}_<br>
+_Comfort: {aquariumComfort}_<br>
+_{aquariumName} ({aquariumType}):_<be>
+_Fish: {fishName1}, {fishName2}, {fishName3} (…) / none_<br>
+_Decorations: {decorationsCount}_<br>
+_Comfort: {aquariumComfort}_<br>
+_(…)_"
+
+Note: Use \r\n or Environment.NewLine for a new line. There is not an empty row between different aquariums.
+
+#### Exit Command
+**Functionality**
+
+Ends the program.
