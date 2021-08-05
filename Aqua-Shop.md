@@ -239,7 +239,7 @@ Returns a string with information about how many fish were fed, in the following
 Calculates the value of the Aquarium with the given name. It is calculated by the sum of all Fish’s and Decorations’ prices in the Aquarium.<br>
 Return a string in the following format: "_The value of Aquarium {aquariumName} is {value}._". The value should be formatted to the 2nd decimal place!
 
-####Report Command
+#### Report Command
 **Functionality**
 
 Returns information about each aquarium. You can use the overridden GetInfo Aquarium method.
