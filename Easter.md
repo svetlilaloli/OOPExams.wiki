@@ -129,3 +129,76 @@ The Egg repository is a repository for eggs that await to be colored.
 
 **IEgg FindByName(string name)**
 - Returns the first egg with the given name if such exists. Otherwise, returns null.
+# Task 2: Business Logic (150 points)
+## The Controller Class
+The business logic of the program should be concentrated around several commands. You are given interfaces, which you have to implement in the correct classes.
+
+Note: The Controller class SHOULD NOT handle exceptions! The tests are designed to expect exceptions, not messages!
+
+The first interface is **IController**. You must create a **Controller** class, which implements the interface and implements all of its methods. The constructor of **Controller** does not take any arguments. The given methods should have the logic described for each in the Commands section.
+### Data
+You need to keep track of some things, this is why you need some private fields in your controller class:
+- bunnies - BunnyRepository 
+- eggs - EggRepository 
+### Commands
+There are several commands, which control the business logic of the application. They are stated below.
+#### AddBunny Command
+**Parameters**
+- bunnyType - string
+- bunnyName - string
+
+**Functionality**<br>
+Adds a bunny. Valid types are: "**HappyBunny**" and "**SleepyBunny**".
+- If the bunny type is invalid, you have to throw an **InvalidOperationException** with the following message: "_Invalid bunny type._"
+- If the bunny is added successfully, the method should return the following string: "_Successfully added {bunnyType} named {bunnyName}._"
+
+Note: Do not use Reflection for the method above!
+#### AddDyeToBunny Command
+**Parameters**
+- bunnyName - string
+- power - int
+
+**Functionality**<br>
+Creates a dye with the given power and adds it to the collection of the bunny. 
+- If the bunny doesn't exist, throw an InvalidOperationException with the message: "_The bunny you want to add a dye to doesn't exist!_"
+- The method should return the following message: "_Successfully added dye with power {dyePower} to bunny {bunnyName}!_"
+#### AddEgg Command
+**Parameters**
+- eggName - string
+- energyRequired - int
+
+**Functionality**<br>
+Creates an egg with the provided name and required energy.
+- The method should return the following message: "_Successfully added egg: {eggName}!_"
+#### ColorEgg Command
+**Parameters**
+- eggName - string
+
+**Functionality**<br>
+When the color command is called, the action happens.<br>
+You should start coloring the given egg, by assigning bunnies that are most ready (first the bunnies with **the most energy**):
+- The bunnies that you should select are the ones with energy equal to or above 50 units.
+- The suitable ones start working on the given egg.
+- If a bunny’s energy becomes 0, remove it from the repository.
+- If no bunnies are ready, throw InvalidOperationException with the following message: "_There is no bunny ready to start coloring!_"
+- After the work is done, you must return the following message, reporting whether the Egg is done: "_Egg {eggName} is {done/not done}._"
+
+Note: The name of the egg you receive will always be a valid one.
+#### Report Command
+**Functionality**<br>
+Returns information about colored eggs and bunnies:
+
+"_{countColoredEggs} eggs are done!_"<br>
+"_Bunnies info:_"<br>
+"_Name: {bunnyName1}_"<br>
+"_Energy: {bunnyEnergy1}_"<br>
+"_Dyes: {countDyes} not finished_"<br>
+…<br>
+"_Name: {bunnyNameN}_"<br>
+"_Energy: {bunnyEnergyN}_"<br>
+"_Dyes {countDyes} not finished left_"
+
+Note: Use \r\n or Environment.NewLine for a new line.
+#### Exit Command
+**Functionality**<br>
+Ends the program.
