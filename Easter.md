@@ -202,3 +202,119 @@ Note: Use \r\n or Environment.NewLine for a new line.
 #### Exit Command
 **Functionality**<br>
 Ends the program.
+# Input / Output
+You are provided with one interface, which will help you with the correct execution process of your program. The interface is IEngine and the class implementing this interface should read the input and when the program finishes, this class should print the output.
+## Input
+Below, you can see the format in which each command will be given in the input:
+- AddBunny {bunnyType} {bunnyName}
+- AddEgg {eggName} {energyRequired}
+- AddDyeToBunny {bunnyName} {power}
+- ColorEgg {eggName}
+- Report
+- Exit
+## Output
+Print the output from each command when issued. If an exception is thrown during any of the commands' execution, print the exception message.
+## Examples
+<table><tr><th>Input</th></tr>
+<tr><td>AddBunny SleepyBunny SleepyHead<br>
+AddBunny HappyBunny Sunshine<br>
+AddBunny InvalidBunny Sonny<br>
+AddDyeToBunny SleepyHead 10<br>
+AddDyeToBunny Sunshine 20<br>
+AddDyeToBunny Sunshine 20<br>
+AddDyeToBunny Sunshine 30<br>
+AddDyeToBunny Sunshine 10<br>
+AddDyeToBunny Sunshine 30<br>
+AddDyeToBunny Sunshine 20<br>
+AddDyeToBunny Sunshine 40<br>
+AddEgg Green 20<br>
+AddEgg Red 20<br>
+AddEgg Yellow 50<br>
+ColorEgg Green<br>
+ColorEgg Red<br>
+ColorEgg Yellow<br>
+Report<br>
+Exit</td></tr>
+<tr><th>Output</th></tr>
+<tr><td>Successfully added SleepyBunny named SleepyHead.<br>
+Successfully added HappyBunny named Sunshine.<br>
+Invalid bunny type<br>
+Successfully added dye with power 10 to bunny SleepyHead!<br>
+Successfully added dye with power 20 to bunny Sunshine!<br>
+Successfully added dye with power 20 to bunny Sunshine!<br>
+Successfully added dye with power 30 to bunny Sunshine!<br>
+Successfully added dye with power 10 to bunny Sunshine!<br>
+Successfully added dye with power 30 to bunny Sunshine!<br>
+Successfully added dye with power 20 to bunny Sunshine!<br>
+Successfully added dye with power 40 to bunny Sunshine!<br>
+Successfully added egg: Green!<br>
+Successfully added egg: Red!<br>
+Successfully added egg: Yellow!<br>
+Egg Green is done.<br>
+Egg Red is done.<br>
+Egg Yellow is done.<br>
+3 eggs are done!<br>
+Bunnys info:<br>
+Name: SleepyHead<br>
+Energy: 50<br>
+Dyes: 1 not finished<br>
+Name: Sunshine<br>
+Energy: 10<br>
+Dyes: 3 not finished</td></tr>
+<tr><th>Input</th></tr>
+<tr><td>AddBunny SleepyBunny Moony<br>
+AddBunny SleepyBunny Latey<br>
+AddBunny HappyBunny Mikey<br>
+AddBunny HappyBunny Crispy<br>
+AddDyeToBunny Moony 20<br>
+AddDyeToBunny Mikey 180<br>
+AddDyeToBunny Moony 10<br>
+AddDyeToBunny Latey 10<br>
+AddDyeToBunny Crispy 20<br>
+AddDyeToBunny Crispy 10<br>
+AddDyeToBunny Crispy 10<br>
+AddEgg Spicy 100<br>
+AddEgg Beauty 160<br>
+AddEgg Purple 40<br>
+AddEgg PurpleRain 500<br>
+AddEgg Pink 300<br>
+ColorEgg Spicy<br>
+ColorEgg Beauty<br>
+ColorEgg Purple<br>
+ColorEgg PurpleRain<br>
+ColorEgg Pink<br>
+Report<br>
+Exit</td></tr>
+<tr><th>Output</th></tr>
+<tr><td>Successfully added SleepyBunny named Moony.<br>
+Successfully added SleepyBunny named Latey.<br>
+Successfully added HappyBunny named Mikey.<br>
+Successfully added HappyBunny named Crispy.<br>
+Successfully added dye with power 20 to bunny Moony!<br>
+Successfully added dye with power 180 to bunny Mikey!<br>
+Successfully added dye with power 10 to bunny Moony!<br>
+Successfully added dye with power 10 to bunny Latey!<br>
+Successfully added dye with power 20 to bunny Crispy!<br>
+Successfully added dye with power 10 to bunny Crispy!<br>
+Successfully added dye with power 10 to bunny Crispy!<br>
+Successfully added egg: Spicy!<br>
+Successfully added egg: Beauty!<br>
+Successfully added egg: Purple!<br>
+Successfully added egg: PurpleRain!<br>
+Successfully added egg: Pink!<br>
+Egg Spicy is done.<br>
+Egg Beauty is not done.<br>
+Egg Purple is not done.<br>
+Egg PurpleRain is not done.<br>
+Egg Pink is not done.<br>
+1 eggs are done!<br>
+Bunnys info:<br>
+Name: Moony<br>
+Energy: 5<br>
+Dyes: 0 not finished<br>
+Name: Latey<br>
+Energy: 35<br>
+Dyes: 0 not finished<br>
+Name: Crispy<br>
+Energy: 60<br>
+Dyes: 0 not finished</td></tr></table>
