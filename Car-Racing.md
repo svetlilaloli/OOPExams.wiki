@@ -135,5 +135,5 @@ The racer repository is a repository for all racers in the game.
 **bool Remove(IRacer racer)**
 - Removes a racer from the collection. Returns true if the removal was successful, otherwise - false.
 
-**IPlayer FindBy(string property)**
-- Returns the first player with the given username if there is such player. Otherwise, returns null.
+**IRacer FindBy(string property)**
+- Returns the first racer with the given username if there is such racer. Otherwise, returns null.
