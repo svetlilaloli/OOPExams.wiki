@@ -137,3 +137,72 @@ The racer repository is a repository for all racers in the game.
 
 **IRacer FindBy(string property)**
 - Returns the first racer with the given username if there is such racer. Otherwise, returns null.
+## Task 2: Business Logic (150 points)
+## The Controller Class
+The business logic of the program should be concentrated around several commands. You are given interfaces, which you have to implement in the correct classes.
+
+Note: The Controller class SHOULD NOT handle exceptions! The tests are designed to expect exceptions, not messages!
+
+The first interface is IController. You must create a **Controller** class, which implements the interface and all of its methods. The constructor of Controller does not take any arguments. The given methods should have the logic described for each in the Commands section.
+### Data
+You need to keep track of some things, this is why you need some private fields in your controller class:
+- cars - CarRepository 
+- racers – RacerRepository
+- map - IMap
+### Commands
+There are several commands, which control the business logic of the application. They are stated below.
+
+#### AddCar Command
+**Parameters**
+- type - string
+- make - string
+- model - string
+- VIN - string
+- horsePower - int
+
+**Functionality**
+Creates a **Car** and add it to the **CarRepository**. Valid types are: "**SuperCar**" and "**TunedCar**".
+
+If the Car type is invalid, you have to throw an ArgumentException with the following message: "_Invalid car type!_"
+
+If the Car is added successfully, the method should return the following string: "_Successfully added car {carMake} {carModel} ({VIN})._"
+#### AddRacer Command
+**Parameters**
+- type - string
+- username - string
+- carVIN - string
+
+**Functionality**
+
+Creates a **Racer** of the given type and adds it to the **RacerRepository**. Valid types are: "**ProfessionalRacer**" and "**StreetRacer**". 
+
+If the car is not found throw ArgumentException with the message: "_Car cannot be found!_"
+
+If the racer type is invalid, throw an ArgumentException with the message: "_Invalid racer type!_"
+
+The method should return the following string if the operation is successful: "_Successfully added racer {racerUsername}._"
+#### BeginRace Command
+**Parameters**
+- racerOneUsername - string
+- racerTwoUsername - string
+
+**Functionality**
+
+Finds both Racers and they start racing.  It returns the result from **StartRace()** method.
+
+If one of the racers cannot be found throw ArgumentException with the message: "_Racer {racerUsername} cannot be found!_"
+#### Report Command
+**Functionality**
+
+Returns information about each racer separated with a new line. Order them by driving experience descending, then by username alphabetically. You can use the overridden ToString() Racer method.
+
+"_{racer type}: {racer username}_"<br>
+"_--Driving behavior: {racingBehavior}_"<br>
+"_--Driving experience: {drivingExperience}_"<br>
+"_--Car: {carMake} {carModel} ({carVIN})_"
+
+Note: Use \r\n or Environment.NewLine for a new line and don't forget to trim the end if you use StringBuilder.
+#### Exit Command
+**Functionality**
+
+Ends the program.
