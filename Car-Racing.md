@@ -206,3 +206,148 @@ Note: Use \r\n or Environment.NewLine for a new line and don't forget to trim th
 **Functionality**
 
 Ends the program.
+## Input / Output
+You are provided with one interface, which will help you with the correct execution process of your program. The interface is IEngine and the class implementing this interface should read the input and when the program finishes, this class should print the output.
+You are given the Engine class with written logic in it. In order for the code to be compiled, some parts are commented, don't forget to uncomment them. The try-catch block is also commented in order for the program to throw exceptions and for you to see them, uncomment it when you are ready with this too.
+### Input
+Below, you can see the format in which each command will be given in the input:
+- AddCar {type} {make} {model} {VIN} {horsePower}
+- AddRacer {type} {username} {carVIN}
+- BeginRace {racerOneUsername} {racerTwoUsername}
+- Report
+- Exit
+### Output
+Print the output from each command when issued. If an exception is thrown during any of the commands' execution, print the exception message.
+### Examples
+<table><tr><th>Input</th></tr>
+<tr><td>AddCar SuperCar BMW M8 JN1HJ01P0MT518872 617<br>
+AddCar SuperCar Audi RS6 5N1AN08W86C526409 591<br>
+AddCar SuperCar Mercedes-Benz GT-R 3FAFP31382R13420 585<br>
+AddCar MuscleCar Ford Mustang 2FMDK36C67BB54960 670<br>
+AddCar TunedCar BMW 325ci-E46 KNAFE161585017020 630<br>
+AddCar TunedCar Audi A4-B5 WBSDE93413CF93422 330<br>
+AddCar TunedCar Toyota Supra 1C6RD6GT7CS324125 810<br>
+AddCar SuperCar BMW M5-Competition 4S2CK58E5S4358652 625<br>
+AddCar TunedCar BMW 328i-E36 4S2CK58W0Y4300188 430<br>
+AddRacer ProfessionalRacer Shopoff 5N1AN08W86C526409<br>
+AddRacer StreetRacer Kris KNAFE161585017020<br>
+AddRacer ProfessionalRacer Atanas JN1HJ01P0MT518872<br>
+AddRacer ImaginaryRacer Pesho WBSDE93413CF93422<br>
+AddRacer StreetRacer Dancho 4S2CK58W0Y4300188<br>
+AddRacer StreetRacer Gosho 1G2ZH158664178053<br>
+BeginRace Kris Dancho<br>
+BeginRace Gosho Kris<br>
+BeginRace Kris Pesho<br>
+BeginRace Pesho Gosho<br>
+Report<br>
+Exit</td></tr>
+<tr><th>Output</th></tr>
+<tr><td>Successfully added car BMW M8 (JN1HJ01P0MT518872).<br>
+Successfully added car Audi RS6 (5N1AN08W86C526409).<br>
+Car VIN must be exactly 17 characters long.<br>
+Invalid car type.<br>
+Successfully added car BMW 325ci-E46 (KNAFE161585017020).<br>
+Successfully added car Audi A4-B5 (WBSDE93413CF93422).<br>
+Successfully added car Toyota Supra (1C6RD6GT7CS324125).<br>
+Successfully added car BMW M5-Competition (4S2CK58E5S4358652).<br>
+Successfully added car BMW 328i-E36 (4S2CK58W0Y4300188).<br>
+Successfully added racer Shopoff.<br>
+Successfully added racer Kris.<br>
+Successfully added racer Atanas.<br>
+Invalid racer type!<br>
+Successfully added racer Dancho.<br>
+Car cannot be found!<br>
+Kris has just raced against Dancho! Kris is the winner!<br>
+Racer Gosho cannot be found!<br>
+Racer Pesho cannot be found!<br>
+Racer Pesho cannot be found!<br>
+ProfessionalRacer: Atanas<br>
+--Driving behavior: strict<br>
+--Driving experience: 30<br>
+--Car: BMW M8 (JN1HJ01P0MT518872)<br>
+ProfessionalRacer: Shopoff<br>
+--Driving behavior: strict<br>
+--Driving experience: 30<br>
+--Car: Audi RS6 (5N1AN08W86C526409)<br>
+StreetRacer: Dancho<br>
+--Driving behavior: aggressive<br>
+--Driving experience: 15<br>
+--Car: BMW 328i-E36 (4S2CK58W0Y4300188)<br>
+StreetRacer: Kris<br>
+--Driving behavior: aggressive<br>
+--Driving experience: 15<br>
+--Car: BMW 325ci-E46 (KNAFE161585017020)</td></tr>
+<tr><th>Input</th></tr>
+<tr><td>AddCar SuperCar BMW M8 JN1HJ01P0MT518872 617<br>
+AddCar TunedCar BMW 328i-E36 4S2CK58W0Y4300188 430<br>
+AddCar SuperCar Audi RS6 5N1AN08W86C526409 591<br>
+AddCar TunedCar BMW 325ci-E46 KNAFE161585017020 630<br>
+AddCar TunedCar Audi A4-B5 WBSDE93413CF93422 330<br>
+AddCar TunedCar Toyota Supra 1C6RD6GT7CS324125 810<br>
+AddRacer ProfessionalRacer Shopoff 5N1AN08W86C526409<br>
+AddRacer StreetRacer Kris KNAFE161585017020<br>
+AddRacer ProfessionalRacer Atanas JN1HJ01P0MT518872<br>
+AddRacer StreetRacer Dancho 4S2CK58W0Y4300188<br>
+BeginRace Dancho Shopoff<br>
+BeginRace Dancho Atanas<br>
+BeginRace Dancho Kris<br>
+BeginRace Atanas Dancho<br>
+BeginRace Shopoff Atanas<br>
+BeginRace Shopoff Dancho<br>
+BeginRace Kris Atanas<br>
+BeginRace Kris Dancho<br>
+BeginRace Dancho Kris<br>
+BeginRace Dancho Shopoff<br>
+BeginRace Dancho Kris<br>
+BeginRace Kris Atanas<br>
+BeginRace Kris Shopoff<br>
+BeginRace Atanas Kris<br>
+BeginRace Shopoff Kris<br>
+BeginRace Kris Atanas<br>
+BeginRace Kris Dancho<br>
+Report<br>
+Exit</td></tr>
+<tr><th>Output</th></tr>
+<tr><td>Successfully added car BMW M8 (JN1HJ01P0MT518872).<br>
+Successfully added car BMW 328i-E36 (4S2CK58W0Y4300188).<br>
+Successfully added car Audi RS6 (5N1AN08W86C526409).<br>
+Successfully added car BMW 325ci-E46 (KNAFE161585017020).<br>
+Successfully added car Audi A4-B5 (WBSDE93413CF93422).<br>
+Successfully added car Toyota Supra (1C6RD6GT7CS324125).<br>
+Successfully added racer Shopoff.<br>
+Successfully added racer Kris.<br>
+Successfully added racer Atanas.<br>
+Successfully added racer Dancho.<br>
+Dancho has just raced against Shopoff! Shopoff is the winner!<br>
+Dancho has just raced against Atanas! Atanas is the winner!<br>
+Dancho has just raced against Kris! Dancho is the winner!<br>
+Atanas has just raced against Dancho! Atanas is the winner!<br>
+Shopoff has just raced against Atanas! Atanas is the winner!<br>
+Shopoff has just raced against Dancho! Shopoff is the winner!<br>
+Kris has just raced against Atanas! Atanas is the winner!<br>
+Kris has just raced against Dancho! Dancho is the winner!<br>
+Dancho has just raced against Kris! Kris is the winner!<br>
+Dancho has just raced against Shopoff! Shopoff is the winner!<br>
+Kris wins the race! Dancho was not available to race!<br>
+Kris has just raced against Atanas! Atanas is the winner!<br>
+Kris has just raced against Shopoff! Shopoff is the winner!<br>
+Atanas has just raced against Kris! Atanas is the winner!<br>
+Shopoff has just raced against Kris! Shopoff is the winner!<br>
+Atanas wins the race! Kris was not available to race!<br>
+Race cannot be completed because both racers are not available!<br>
+ProfessionalRacer: Atanas<br>
+--Driving behavior: strict<br>
+--Driving experience: 90<br>
+--Car: BMW M8 (JN1HJ01P0MT518872)<br>
+ProfessionalRacer: Shopoff<br>
+--Driving behavior: strict<br>
+--Driving experience: 90<br>
+--Car: Audi RS6 (5N1AN08W86C526409)<br>
+StreetRacer: Dancho<br>
+--Driving behavior: aggressive<br>
+--Driving experience: 50<br>
+--Car: BMW 328i-E36 (4S2CK58W0Y4300188)<br>
+StreetRacer: Kris<br>
+--Driving behavior: aggressive<br>
+--Driving experience: 50<br>
+--Car: BMW 325ci-E46 (KNAFE161585017020)</td></tr></table>
