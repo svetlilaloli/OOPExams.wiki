@@ -111,3 +111,72 @@ The planet repository is a repository for planets that await to be explored.
 **IPlanet FindByName(string name)**
 - Returns a planet with that name. 
 - It is guaranteed that the planet exists in the collection.
+# Task 2: Business Logic (150 points)
+## The Controller Class
+The business logic of the program should be concentrated around several commands. You are given interfaces, which you have to implement in the correct classes.
+
+Note: The Controller class SHOULD NOT handle exceptions! The tests are designed to expect exceptions, not messages!
+
+The first interface is **IController**. You must create a **Controller** class, which implements the interface and implements all of its methods. The constructor of Controller does not take any arguments. The given methods should have the following logic:
+### Commands
+There are several commands, which control the business logic of the application. They are stated below.
+### AddAstronaut Command
+**Parameters**
+- type – string
+- astronautName - string
+
+**Functionality**
+
+Creates an astronaut with the given name of the given type. 
+- If the astronaut is invalid, throw an InvalidOperationException with the message: "_Astronaut type doesn't exist!_"
+- The method should return the following message: "_Successfully added {astronautType}: {astronautName}!_"
+### AddPlanet Command
+**Parameters**
+- planetName - string
+- items – params[] string
+
+**Functionality**
+
+Creates a planet with the provided items and name. 
+
+When the planet is created, keep it and return the following message: "_Successfully added Planet: {planetName}!_". 
+### RetireAstronaut Command
+**Parameters**
+- astronautName – string
+
+**Functionality**
+
+Retires the astronaut from the space station by removing it from its repository. 
+- If an astronaut with that name doesn't exist, throw InvalidOperationException with return the following message: "_Astronaut {astronautName} doesn't exist!_"
+- If an astronaut is successfully retired, remove it from the repository and return the following message: "_Astronaut {astronautName} was retired!_"
+### ExplorePlanet Command
+** Parameters**
+- planetName - string
+
+**Functionality**
+
+When the explore command is called, the action happens. You should start exploring the given planet, by sending the astronauts that are most suitable for the mission:
+- You call each of the astronauts and pick only the ones that have oxygen above 60 units.
+- You send the suitable astronauts on a mission to explore the planet.
+- If you don't have any suitable astronauts, throw an InvalidOperationException with the following message: "_You need at least one astronaut to explore the planet_"
+- After a mission, you must return the following message, with the name of the explored planet and the count of the astronauts that had given their lives for the mission: "_Planet: {planetName} was explored! Exploration finished with {deadAstronauts} dead astronauts!_"
+### Report Command
+**Functionality**
+
+Returns the information about the astronauts. If any of them doesn't have bag items, print "none" instead.
+
+"_{exploredPlanetsCount} planets were explored!_<br>
+_Astronauts info:_<br>
+_Name: {astronautName}_<br>
+_Oxygen: {astronautOxygen}_<br>
+_Bag items: {bagItem1, bagItem2, …, bagItemn} / none_<br>
+…<br>
+_Name: {astronautName}_<br>
+_Oxygen: {astronautOxygen}_<br>
+_Bag items: {bagItem1, bagItem2, …, bagItemn} / none_"
+
+Note: Use \r\n or Environment.NewLine for a new line.
+### Exit Command
+**Functionality**
+
+Ends the program.
