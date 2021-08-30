@@ -150,7 +150,7 @@ Retires the astronaut from the space station by removing it from its repository.
 - If an astronaut with that name doesn't exist, throw InvalidOperationException with return the following message: "_Astronaut {astronautName} doesn't exist!_"
 - If an astronaut is successfully retired, remove it from the repository and return the following message: "_Astronaut {astronautName} was retired!_"
 ### ExplorePlanet Command
-** Parameters**
+**Parameters**
 - planetName - string
 
 **Functionality**
@@ -180,3 +180,110 @@ Note: Use \r\n or Environment.NewLine for a new line.
 **Functionality**
 
 Ends the program.
+# Input / Output
+You are provided with one interface, which will help you with the correct execution process of your program. The interface is IEngine and the class implementing this interface should read the input and when the program finishes, this class should print the output.
+## Input
+Below, you can see the format in which each command will be given in the input:
+- AddAstronaut {astronautType} {astronautName}
+- AddPlanet {planetName} {item1} {item2}… {itemN}
+- RetireAstronaut {astronautName}
+- ExplorePlanet {planetName}
+- Report
+- Exit
+## Output
+Print the output from each command when issued. If an exception is thrown during any of the commands' execution, print the exception message.
+## Examples
+<table><tr><th>Input</th></tr>
+<tr><td>AddAstronaut Biologist Oliver<br>
+AddAstronaut Geodesist Jake<br>
+AddAstronaut Meteorologist James<br>
+AddAstronaut Biologist Michael<br>
+AddAstronaut Meteorologist David<br>
+AddAstronaut Meteorologist Thomas<br>
+AddAstronaut Engineer Alexander<br>
+AddPlanet Mercury<br>
+AddPlanet Mars Carbon<br>
+RetireAstronaut David<br>
+ExplorePlanet Mars<br>
+Report<br>
+Exit</td></tr>
+<tr><th>Output</th></tr>
+<tr><td>Successfully added Biologist: Oliver!<br>
+Successfully added Geodesist: Jake!<br>
+Successfully added Meteorologist: James!<br>
+Successfully added Biologist: Michael!<br>
+Successfully added Meteorologist: David!<br>
+Successfully added Meteorologist: Thomas!<br>
+Astronaut type doesn't exists!<br>
+Successfully added Planet: Mercury!<br>
+Successfully added Planet: Mars!<br>
+Astronaut David was retired!<br>
+Planet: Mars was explored! Exploration finished with 0 dead astronauts!<br>
+1 planets were explored!<br>
+Astronauts info:<br>
+Name: Oliver<br>
+Oxygen: 65<br>
+Bag items: Carbon<br>
+Name: Jake<br>
+Oxygen: 50<br>
+Bag items: none<br>
+Name: James<br>
+Oxygen: 90<br>
+Bag items: none<br>
+Name: Michael<br>
+Oxygen: 70<br>
+Bag items: none<br>
+Name: Thomas<br>
+Oxygen: 90<br>
+Bag items: none</td></tr>
+<tr><th>Input</th></tr>
+<tr><td>AddAstronaut Geodesist Jake<br>
+AddPlanet Mars Carbon<br>
+ExplorePlanet Mars<br>
+Report<br>
+AddAstronaut Biologist Jack<br>
+AddAstronaut Meteorologist Liam<br>
+AddAstronaut Biologist Michael<br>
+AddAstronaut Meteorologist David<br>
+AddAstronaut Meteorologist Thomas<br>
+AddPlanet Jupiter Titanium Quartz Aluminium Azurnium Cobalt Copper Iron Lead Lithium Plutonium Mercury Nickel Magnesium Diamond Gold Carbon<br>
+RetireAstronaut David<br>
+RetireAstronaut William<br>
+ExplorePlanet Jupiter<br>
+Report<br>
+Exit</td></tr>
+<tr><th>Output</th></tr>
+<tr><td>Successfully added Geodesist: Jake!<br>
+Successfully added Planet: Mars!<br>
+You need at least one astronaut to explore the planet!<br>
+0 planets were explored!<br>
+Astronauts info:<br>
+Name: Jake<br>
+Oxygen: 50<br>
+Bag items: none<br>
+Successfully added Biologist: Jack!<br>
+Successfully added Meteorologist: Liam!<br>
+Successfully added Biologist: Michael!<br>
+Successfully added Meteorologist: David!<br>
+Successfully added Meteorologist: Thomas!<br>
+Successfully added Planet: Jupiter!<br>
+Astronaut David was retired!<br>
+Astronaut William doesn't exists!<br>
+Planet: Jupiter was explored! Exploration finished with 1 dead astronauts!<br>
+1 planets were explored!<br>
+Astronauts info:<br>
+Name: Jake<br>
+Oxygen: 50<br>
+Bag items: none<br>
+Name: Jack<br>
+Oxygen: 0<br>
+Bag items: Titanium, Quartz, Aluminium, Azurnium, Cobalt, Copper, Iron, Lead, Lithium, Plutonium, Mercury, Nickel, Magnesium, Diamond<br>
+Name: Liam<br>
+Oxygen: 70<br>
+Bag items: Gold, Carbon<br>
+Name: Michael<br>
+Oxygen: 70<br>
+Bag items: none<br>
+Name: Thomas<br>
+Oxygen: 90<br>
+Bag items: none</td></tr></table>
