@@ -1,3 +1,4 @@
+# HeroRepository
 You will receive a skeleton with **Hero** and **HeroRepository** classes inside. The **HeroRepository** class will have some methods, fields, and one constructor, which are working properly. 
 
 You are NOT ALLOWED to change any class. Cover the whole class with unit tests to make sure that the class is working as intended.
