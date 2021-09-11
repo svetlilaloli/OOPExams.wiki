@@ -135,55 +135,55 @@ The input consists of several commands which will be given in the format, specif
 - Quit
 ## Output
 Each of the commands generates output. Here are the output formats of each command:
-- Hero Command – registers a hero of the given type, with the given name. Prints the following result:<be>
+- Hero Command – registers a hero of the given type, with the given name. Prints the following result:<br>
 **Created {type} – {name}**
 - Item Command – adds a CommonItem to a specified hero.<br>
 **Added item - {itemName} to Hero - {heroName}**
 - Recipe Command – adds a RecipeItem to a specified hero.<br>
 **Added recipe - {recipeName} to Hero – {heroName}**
 - Inspect command – provides information about a hero’s stats and items, in the following format:<br>
-**Hero: {heroName}, Class: {heroType}**
-**HitPoints: {hitpoints}, Damage: {damage}**
-**Strength: {strength}**
-**Agility: {agility}**
-**Intelligence: {intelligence}**
-**Items:
-###Item: {item1Name}
-###+{strengthBonus} Strength
-###+{agilityBonus} Agility
-###+{intelligenceBonus} Intelligence
-###+{hitpointsBonus} HitPoints
-###+{damageBonus} Damage
-###Item: {item2Name}**
-. . .
-o	In case the hero has NO items, print “Items: None” below the stats. 
-•	Quit command – prints all heroes ordered in descending order by the sum of their (Strength + Agility + Intelligence) and if 2 heroes have the SAME SUM, they should be ordered in descending order by the sum of their (hitpoints + damage). The format, in which the heroes should be printed is:
-1. {heroType}: {heroName}
-###HitPoints: {hitpoints}
-###Damage: {damage}
-###Strength: {strength}
-###Agility: {agility}
-###Intelligence: {intelligence}
-###Items: {item1Name}, {item2Name}, {item3Name}. . .
-2. {heroType}: {heroName}
-. . .
-o	In case the hero has NO items, print “Items: None” below the stats. 
-Constrains
-•	The names of the heroes and the items may contain only Alphanumeric characters.
-•	The strengthBonus, intelligenceBonus, agilityBonus, hitpointsBonus, damageBonus stats of the ITEMS
-will be valid integers in range [0, 230].
-•	There will be NO invalid input, like missing arguments from the input or non-existent heroes in the commands, requiring hero names.
+**Hero: {heroName}, Class: {heroType}<br>
+HitPoints: {hitpoints}, Damage: {damage}<br>
+Strength: {strength}<br>
+Agility: {agility}<br>
+Intelligence: {intelligence}<br>
+Items:<br>
+###Item: {item1Name}<br>
+###+{strengthBonus} Strength<br>
+###+{agilityBonus} Agility<br>
+###+{intelligenceBonus} Intelligence<br>
+###+{hitpointsBonus} HitPoints<br>
+###+{damageBonus} Damage<br>
+###Item: {item2Name}<br>
+. . .**
+    - In case the hero has NO items, print "**Items: None**" below the stats. 
+- Quit command – prints all heroes ordered in descending order by the sum of their (**Strength** + **Agility** + **Intelligence**) and if 2 heroes have the SAME SUM, they should be ordered in descending order by the sum of their (**hitpoints** + **damage**). The format, in which the heroes should be printed is:
 
-Example Tests
-Input	Output
-Hero Ivan Barbarian
-Hero Pesho Assassin
-Item Knife Ivan 0 10 0 0 30
-Item Stick Ivan 0 0 10 0 5
-Recipe Spear Ivan 25 10 10 100 50 Knife Stick
-Inspect Ivan
-Inspect Pesho
-Quit	Created Barbarian - Ivan
+**1. {heroType}: {heroName}<br>
+###HitPoints: {hitpoints}<br>
+###Damage: {damage}<br>
+###Strength: {strength}<br>
+###Agility: {agility}<br>
+###Intelligence: {intelligence}<br>
+###Items: {item1Name}, {item2Name}, {item3Name}. . .<br>
+2. {heroType}: {heroName}<br>
+. . .**
+    - In case the hero has NO items, print "**Items: None**" below the stats. 
+## Constraints
+- The names of the heroes and the items may contain only Alphanumeric characters.
+- The **strengthBonus**, **intelligenceBonus**, **agilityBonus**, **hitpointsBonus**, **damageBonus** stats of the ITEMS will be valid integers in range **[0, 230]**.
+- There will be NO invalid input, like missing arguments from the input or non-existent heroes in the commands, requiring hero names.
+## Example Tests
+|Input|Output|
+|-----|------|
+|Hero Ivan Barbarian<br>
+Hero Pesho Assassin<br>
+Item Knife Ivan 0 10 0 0 30<br>
+Item Stick Ivan 0 0 10 0 5<br>
+Recipe Spear Ivan 25 10 10 100 50 Knife Stick<br>
+Inspect Ivan<br>
+Inspect Pesho<br>
+Quit|Created Barbarian - Ivan
 Created Assassin - Pesho
 Added item - Knife to Hero - Ivan
 Added item - Stick to Hero - Ivan
