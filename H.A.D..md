@@ -45,91 +45,116 @@ The difference between the 3 types of heroes (**Strength**, **Agility**, **Intel
 |HitPoints|350|150|100|
 |Damage|150|300|250|
 
-Upon initialization, each hero should be assigned the values, specified above, depending on his type.
-Items
-CommonItem
-If a hero has a certain CommonItem in his inventory, his stats are increased, by the value of the stat bonuses of the item, CORRESPONDINGLY.
-In other words: If a hero has an item with 50 strength bonus, in his inventory, the hero’s strength is increased by 50. 
+Upon **initialization**, each hero should be **assigned the values**, specified above, depending on their **type**.
+### Items
+#### CommonItem
+If a hero has a certain CommonItem in their inventory, their stats are increased, by the value of the stat bonuses of the item, CORRESPONDINGLY.
+
+In other words: If a hero has an item with a 50 strength bonus, in their inventory, the hero’s strength is increased by 50. 
+
 If a CommonItem is removed from the inventory, all bonuses from it, are also removed.
-RecipeItem
-When a hero has a RecipeItem in his Inventory, it does NOT give him ANY of its bonuses. The RecipeItem is formed from its RequiredItems. 
-When a hero has all of the items that a RecipeItem requires, those items are being removed from his inventory, along with the recipe, and a CommonItem is put on their place, with the stats of the RecipeItem.
-As if the items have combined with the recipe in order to create a stronger item.
-Commands
+#### RecipeItem
+When a hero has a RecipeItem in their Inventory, it does NOT give them ANY of its bonuses. The RecipeItem is formed from its **RequiredItems**.
+ 
+When a hero has all of the items that a RecipeItem requires, those items are being removed from their inventory, along with the recipe, and a CommonItem is put in their place, with the stats of the RecipeItem.
+
+As if the items have been combined with the recipe in order to create a stronger item.
+### Commands
 There are several commands which are given from the user input, in order to control the game of H.A.D. Here you can see how they are formed. 
+
 The parameters will be given in the EXACT ORDER, as the one specified below. 
-You can see the exact input format in the Input section.
-Each command will generate an output result, which you must print.
-You can see the exact output format in the Output section.
 
+You can see the exact input format in the **Input** section.
 
-Hero Command
-Parameters – name (string), type (string).
+**Each command** will generate an output result, which you **must print**.
+
+You can see the exact output format in the **Output** section.
+#### Hero Command
+Parameters – **name** (string), **type** (string).
+
 Creates a Hero of the given type, with the given name. 
-The type will either be “Barbarian”, “Assassin” or “Wizard”.
-Item Command
-Parameters – name (string), heroName (string), strengthBonus (int), agilityBonus (int), intelligenceBonus (int), hitpointsBonus (int), damageBonus (int).
+
+The type will either be "**Barbarian**", "**Assassin**", or "**Wizard**".
+#### Item Command
+Parameters – **name** (string), **heroName** (string), **strengthBonus** (int), **agilityBonus** (int), **intelligenceBonus** (int), **hitpointsBonus** (int), **damageBonus** (int).
+
 Creates a CommonItem with the given parameters, and adds it to the inventory of the hero with the given name.
-Recipe Command
-Parameters – name (string), heroName (string), strengthBonus (int), agilityBonus (int), intelligenceBonus (int), hitpointsBonus (int), damageBonus (int), requiredItem1 (string), requiredItem2 (string). . .
+#### Recipe Command
+Parameters – **name** (string), **heroName** (string), **strengthBonus** (int), **agilityBonus** (int), **intelligenceBonus** (int), **hitpointsBonus** (int), **damageBonus** (int), **requiredItem1** (string), **requiredItem2** (string). . .
+
 Creates a RecipeItem with the given parameters, and adds it to the inventory of the hero with the given name.
+
 The required items are given last, and their COUNT is VARIABLE. The required items are given as names of items. 
-Inspect Command
-Parameters – name (string)
+#### Inspect Command
+Parameters – **name** (string)
+
 Inspects the hero with the given name, providing information about his stats and items.
+
 The command should present information ONLY about the CommonItems from the hero.
-Quit
-Quits the game. . . When that happens, ALL HEROES must be printed in a specific format.
-Skeleton
-In this section you will be given information about the Skeleton, or the code that has been given to you. 
+#### Quit
+Quits the game. . . When that happens, ALL HEROES **must be printed** in a specific format.
+## Skeleton
+In this section, you will be given information about the **Skeleton**, or the code that has been given to you. 
+
 You are allowed to change the internal and private logic of the classes that have been given to you. 
-In other words, you can change the body code and the definitions of the private members in whatever 
-way you like. 
+
+In other words, you can change the body code and the definitions of the private members in whatever way you like. 
+
 However. . .
-You are NOT ALLOWED to CHANGE the Interfaces that have been provided by the skeleton in ANY way. 
+
+You are NOT ALLOWED to CHANGE the Interfaces that have been provided by the skeleton in ANY way. <br>
 You are NOT ALLOWED to ADD more PUBLIC LOGIC, than the one, provided by the Interfaces.
-Interfaces
+### Interfaces
 You will be given the DOCUMENTED interfaces for the Hero and Item entities. You should use them when you are implementing your entities. 
+
 You will also be given an interface for the Inventory class, but you will be given the class itself too.
+
 You will also be given an annotation, connected to the Inventory class, which will ease your work, in some way.
+
 Read the documentation of the interfaces to gain basic knowledge of the behavior they define.
-Inventory
+### Inventory
 You will be given the Inventory class, along with an Interface for it. 
+
 The Inventory’s main purpose is to store the items of a particular hero.
-The Inventory class holds 2 collections – for the CommonItems and for the RecipeItems. They are being stored in different collections for obvious reasons...
-The collections are private, so in order to add items to them, the class exposes 2 methods for adding elements. 
+
+The Inventory class holds 2 collections – for the **CommonItems** and for the **RecipeItems**. They are being stored in different collections for obvious reasons...
+
+The collections are **private**, so in order to add items to them, the class exposes 2 methods for adding elements. 
+
 Upon adding a RecipeItem or a CommonItem, the Inventory checks all recipes, and if all required items, to a certain recipe, have been gathered, it combines them with the recipe and creates a CommonItem with the stats of the corresponding RecipeItem.
+
 The Inventory also holds several methods, for extracting the bonuses from all CommonItems, because only they give bonuses to the hero.
+
 Your task is to study the code in the Skeleton, and use it in your code, in order to complete the business logic of the program.
-Input
+## Input
 The input consists of several commands which will be given in the format, specified below:	:
-•	Hero {heroName} {heroType}
-•	Item {name} {heroName} {strengthBonus} {agilityBonus} {intelligenceBonus} {hitpointsBonus} {damageBonus}
-•	Recipe {name} {heroName} {strengthBonus} {agilityBonus} {intelligenceBonus} {hitpointsBonus} {damageBonus} {requiredItem1} {requiredItem2}. . . 
-•	Inspect {heroName}
-•	Quit
-Output
+- Hero {heroName} {heroType}
+- Item {name} {heroName} {strengthBonus} {agilityBonus} {intelligenceBonus} {hitpointsBonus} {damageBonus}
+- Recipe {name} {heroName} {strengthBonus} {agilityBonus} {intelligenceBonus} {hitpointsBonus} {damageBonus} {requiredItem1} {requiredItem2}. . . 
+- Inspect {heroName}
+- Quit
+## Output
 Each of the commands generates output. Here are the output formats of each command:
-•	Hero Command – registers a hero of the given type, with the given name. Prints the following result:
-Created {type} – {name}
-•	Item Command – adds a CommonItem to a specified hero.
-Added item - {itemName} to Hero - {heroName}
-•	Recipe Command – adds a RecipeItem to a specified hero.
-Added recipe - {recipeName} to Hero – {heroName}
-•	Inspect command – provides information about a hero’s stats and items, in the following format:
-Hero: {heroName}, Class: {heroType}
-HitPoints: {hitpoints}, Damage: {damage}
-Strength: {strength}
-Agility: {agility}
-Intelligence: {intelligence}
-Items:
+- Hero Command – registers a hero of the given type, with the given name. Prints the following result:<be>
+**Created {type} – {name}**
+- Item Command – adds a CommonItem to a specified hero.<br>
+**Added item - {itemName} to Hero - {heroName}**
+- Recipe Command – adds a RecipeItem to a specified hero.<br>
+**Added recipe - {recipeName} to Hero – {heroName}**
+- Inspect command – provides information about a hero’s stats and items, in the following format:<br>
+**Hero: {heroName}, Class: {heroType}**
+**HitPoints: {hitpoints}, Damage: {damage}**
+**Strength: {strength}**
+**Agility: {agility}**
+**Intelligence: {intelligence}**
+**Items:
 ###Item: {item1Name}
 ###+{strengthBonus} Strength
 ###+{agilityBonus} Agility
 ###+{intelligenceBonus} Intelligence
 ###+{hitpointsBonus} HitPoints
 ###+{damageBonus} Damage
-###Item: {item2Name}
+###Item: {item2Name}**
 . . .
 o	In case the hero has NO items, print “Items: None” below the stats. 
 •	Quit command – prints all heroes ordered in descending order by the sum of their (Strength + Agility + Intelligence) and if 2 heroes have the SAME SUM, they should be ordered in descending order by the sum of their (hitpoints + damage). The format, in which the heroes should be printed is:
