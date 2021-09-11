@@ -40,10 +40,11 @@ The difference between the 3 types of heroes (**Strength**, **Agility**, **Intel
 |<b>Stats|Barbarian|Assassin|Wizard</b>|
 |--------|---------|--------|----------|
 |Strength|90|25|25|
-Agility	25	100	25
-Intelligence	10	15	100
-HitPoints	350	150	100
-Damage	150	300	250
+|Agility|25|100|25|
+|Intelligence|10|15|100|
+|HitPoints|350|150|100|
+|Damage|150|300|250|
+
 Upon initialization, each hero should be assigned the values, specified above, depending on his type.
 Items
 CommonItem
